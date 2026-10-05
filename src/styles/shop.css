@@ -1,0 +1,467 @@
+/* =================================
+   GoGreen Shop
+   Category Section
+================================= */
+
+.shop-page {
+  min-height: 100vh;
+
+  background:
+    url('../assets/images/shop-background.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  padding-top: 60px;
+  padding-bottom: 70px;
+}
+
+
+/* =================================
+   Shop Heading
+================================= */
+
+.shop-heading {
+  max-width: 750px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+}
+
+.shop-label {
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  color: #17651f;
+
+  text-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.shop-heading h1 {
+  margin-bottom: 12px;
+
+  font-size: 42px;
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  color: #124d18;
+
+  text-shadow:
+    0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+.shop-heading p {
+  margin: 0;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  font-weight: 500;
+
+  color: #263d29;
+
+  text-shadow:
+    0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+
+/* =================================
+   Category Card
+================================= */
+
+.category-card {
+  position: relative;
+
+  height: 100%;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 30px 22px;
+
+  text-align: center;
+
+  border: 1px solid #e3eee5;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* =================================
+   Green Top Highlight
+================================= */
+
+.category-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: transparent;
+
+  border-radius: 18px 18px 0 0;
+
+  transition:
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* =================================
+   Category Card Hover
+================================= */
+
+.category-card:hover {
+  transform: translateY(-8px);
+
+  background: #ffffff;
+
+  border-color: #4caf50;
+
+  box-shadow:
+    0 16px 35px rgba(46, 125, 50, 0.20),
+    0 0 18px rgba(76, 175, 80, 0.12);
+}
+
+
+/* Green line appears only on top */
+
+.category-card:hover::before {
+  background: #4caf50;
+
+  box-shadow:
+    0 2px 8px rgba(76, 175, 80, 0.35);
+}
+
+
+/* =================================
+   Category Icon
+================================= */
+
+.category-icon {
+  width: 78px;
+  height: 78px;
+
+  margin: 8px auto 20px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eef8ef;
+
+  font-size: 36px;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* Icon Hover */
+
+.category-card:hover .category-icon {
+  transform: scale(1.1);
+
+  background: #eef8ef;
+
+  box-shadow:
+    0 4px 12px rgba(46, 125, 50, 0.12);
+}
+
+
+/* =================================
+   Category Title
+================================= */
+
+.category-card h3 {
+  margin-bottom: 10px;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  color: #174d1c;
+
+  transition:
+    color 0.4s ease;
+}
+
+
+/* Title Hover */
+
+.category-card:hover h3 {
+  color: #0f5417;
+}
+
+
+/* =================================
+   Category Description
+================================= */
+
+.category-card p {
+  min-height: 45px;
+
+  margin-bottom: 20px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  font-weight: 500;
+
+  color: #3f4d42;
+
+  transition:
+    color 0.4s ease;
+}
+
+
+/* Description Hover */
+
+.category-card:hover p {
+  color: #29432e;
+}
+
+
+/* =================================
+   Explore Button
+================================= */
+
+.category-btn {
+  border: none;
+
+  background: #2e7d32;
+
+  color: #ffffff;
+
+  padding: 10px 20px;
+
+  border-radius: 25px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* Button Hover */
+
+.category-btn:hover {
+  background: #1b5e20;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(27, 94, 32, 0.25);
+}
+
+
+/* =================================
+   Arrow Animation
+================================= */
+
+.category-btn span {
+  display: inline-block;
+
+  margin-left: 4px;
+
+  transition:
+    transform 0.4s ease;
+}
+
+
+/* Arrow moves when card is hovered */
+
+.category-card:hover .category-btn span {
+  transform: translateX(6px);
+}
+
+
+/* =================================
+   Tablet
+================================= */
+
+@media (max-width: 991px) {
+
+  .shop-page {
+    padding-top: 50px;
+
+    padding-bottom: 55px;
+  }
+
+  .shop-heading h1 {
+    font-size: 36px;
+  }
+
+  .category-card {
+    padding: 28px 18px;
+  }
+
+  .category-icon {
+    width: 70px;
+    height: 70px;
+
+    font-size: 32px;
+  }
+
+  .category-card h3 {
+    font-size: 18px;
+  }
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 575px) {
+
+  .shop-page {
+    padding-top: 35px;
+
+    padding-bottom: 40px;
+
+    background-attachment: scroll;
+  }
+
+  .shop-heading {
+    padding: 0 10px;
+
+    margin-bottom: 32px;
+  }
+
+  .shop-heading h1 {
+    font-size: 29px;
+  }
+
+  .shop-heading p {
+    font-size: 14px;
+  }
+
+  .shop-label {
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .category-card {
+    padding: 24px 12px;
+
+    border-radius: 14px;
+  }
+
+  .category-card::before {
+    border-radius: 14px 14px 0 0;
+  }
+
+  .category-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 4px auto 14px;
+
+    font-size: 27px;
+  }
+
+  .category-card h3 {
+    font-size: 17px;
+
+    margin-bottom: 8px;
+  }
+
+  .category-card p {
+    min-height: 65px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    margin-bottom: 15px;
+  }
+
+  .category-btn {
+    padding: 7px 13px;
+
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   Account - Top Right
+================================= */
+
+.shop-account-row {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-bottom: 8px;
+}
+
+.shop-account-btn {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  color: #237a38;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: none;
+
+  transition: color 0.25s ease;
+}
+
+.shop-account-btn:hover {
+  background: transparent;
+
+  color: #166534;
+}
+
+.shop-account-btn i {
+  font-size: 18px;
+}
