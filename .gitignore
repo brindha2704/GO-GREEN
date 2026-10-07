@@ -1,6 +1,35 @@
+<<<<<<< HEAD
 backend/node_modules/
 backend/.env
 backend/.env.*
 frontend-js/node_modules/
 frontend-js/.env
 frontend-js/.env.*
+=======
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+>>>>>>> f92f1e0c57c0a56dc24936cd26b344f9b521a782

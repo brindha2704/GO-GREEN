@@ -1,0 +1,303 @@
+/* =================================
+   Account Page
+================================= */
+
+.account-page {
+  min-height: 100vh;
+
+  background: #ffffff;
+
+  padding: 35px 0 60px;
+
+  color: #263238;
+}
+
+
+/* =================================
+   Back
+================================= */
+
+.account-back-btn {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  border: none;
+  background: transparent;
+
+  padding: 0;
+
+  color: #087f3b;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.account-back-btn:hover {
+  color: #066b31;
+
+  transform: translateX(-3px);
+}
+
+.account-back-btn i {
+  font-size: 18px;
+}
+
+
+/* =================================
+   Heading
+================================= */
+
+.account-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.account-icon {
+  width: 54px;
+  height: 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf8ef;
+
+  color: #087f3b;
+
+  font-size: 25px;
+}
+
+.account-heading h1 {
+  margin: 0 0 5px;
+
+  color: #123d23;
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.account-heading p {
+  margin: 0;
+
+  color: #69727d;
+
+  font-size: 14px;
+}
+
+
+/* =================================
+   Customer Details
+================================= */
+
+.customer-details {
+  padding: 25px;
+
+  border: 1px solid #e2e7e3;
+  border-radius: 15px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.customer-details h2 {
+  margin: 0 0 22px;
+
+  color: #16733a;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.customer-info-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px 35px;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.customer-info span {
+  color: #69727d;
+
+  font-size: 12px;
+}
+
+.customer-info strong {
+  color: #263238;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* =================================
+   Account Options
+================================= */
+
+.account-options {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+  margin-top: 25px;
+}
+
+.account-option-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  border: 1px solid #e2e7e3;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #263238;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.account-option-btn > i:first-child {
+  width: 45px;
+  height: 45px;
+
+  min-width: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #edf8ef;
+
+  color: #087f3b;
+
+  font-size: 21px;
+}
+
+.account-option-btn div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  flex: 1;
+}
+
+.account-option-btn strong {
+  color: #263238;
+
+  font-size: 15px;
+}
+
+.account-option-btn span {
+  color: #69727d;
+
+  font-size: 12px;
+}
+
+.account-option-btn > i:last-child {
+  color: #8b9499;
+
+  font-size: 16px;
+}
+
+.account-option-btn:hover {
+  border-color: #8acb93;
+
+  box-shadow:
+    0 6px 18px rgba(22, 128, 60, 0.08);
+
+  transform: translateY(-2px);
+}
+
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 575px) {
+
+  .account-page {
+    padding: 25px 0 45px;
+  }
+
+  .account-heading {
+    margin-top: 25px;
+    margin-bottom: 22px;
+  }
+
+  .account-icon {
+    width: 48px;
+    height: 48px;
+
+    font-size: 22px;
+  }
+
+  .account-heading h1 {
+    font-size: 25px;
+  }
+
+  .account-heading p {
+    font-size: 12px;
+  }
+
+  .customer-details {
+    padding: 20px;
+  }
+
+  .customer-info-grid {
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+  }
+
+  .account-options {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .account-option-btn {
+    padding: 17px;
+  }
+}

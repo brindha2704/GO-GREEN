@@ -1,0 +1,244 @@
+/* =====================================
+   COIR POTS PRODUCT PAGE
+===================================== */
+
+.product-detail-page {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 40px 0 60px;
+}
+
+.product-detail-page .container {
+  max-width: 1180px;
+}
+
+/* Back Button */
+
+.back-to-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 5px 0;
+  margin-bottom: 24px;
+  color: #087f3b;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-to-category:hover {
+  color: #066b31;
+  transform: translateX(-3px);
+}
+
+/* Main Layout */
+
+.product-main {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  gap: 42px;
+  align-items: center;
+}
+
+/* Gallery */
+
+.product-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-main-image {
+  width: 390px;
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fafcfa;
+}
+
+.product-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Product Details */
+
+.product-details {
+  padding-right: 20px;
+}
+
+.product-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #edf8ef;
+  color: #237a38;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.product-details h1 {
+  margin: 12px 0 12px;
+  color: #123d23;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.product-short-description {
+  margin-bottom: 18px;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+/* Price */
+
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.product-price-box strong {
+  color: #087f3b;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* Product Information */
+
+.product-information {
+  margin-top: 10px;
+}
+
+/* Tabs */
+
+.product-tabs {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #f4f8f4;
+}
+
+.product-tabs button {
+  flex: 1 1 0;
+  width: 33.333%;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  padding: 11px 10px;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.product-tabs button:hover {
+  color: #237a38;
+  background: #edf8ef;
+}
+
+.product-tabs button.active {
+  background: #ffffff;
+  color: #087f3b;
+  border-color: #087f3b;
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+  .product-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .product-gallery {
+    width: 100%;
+  }
+
+  .product-details {
+    padding-right: 0;
+  }
+
+  .product-main-image {
+    width: 360px;
+    height: 360px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+  .product-detail-page {
+    padding: 25px 0 45px;
+  }
+
+  .product-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .product-gallery {
+    width: 100%;
+  }
+
+  .product-main-image {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    background: #ffffff;
+  }
+
+  .product-main-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .product-details {
+    width: 100%;
+  }
+
+  .product-details h1 {
+    font-size: 24px;
+  }
+
+  .product-short-description {
+    font-size: 13px;
+  }
+
+  .product-price-box strong {
+    font-size: 22px;
+  }
+
+  .product-tabs {
+    width: 100%;
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .product-tabs button {
+    flex: 1 1 0;
+    width: 33.333%;
+    padding: 10px 3px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
