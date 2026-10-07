@@ -1,0 +1,128 @@
+.profile-page {
+  min-height: 100vh;
+  background: #ffffff;
+  padding: 40px 20px;
+  color: #333333;
+}
+
+.profile-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.profile-container h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+  margin-bottom: 30px;
+  color: #333333;
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  background: #198f55;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.profile-field {
+  margin-bottom: 20px;
+}
+
+.profile-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333333;
+}
+
+.profile-field p,
+.profile-field input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 13px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #444444;
+  font-size: 15px;
+}
+
+.profile-field input:focus {
+  outline: none;
+  border-color: #198f55;
+}
+
+.profile-field input:disabled {
+  background: #f5f5f5;
+  color: #777777;
+}
+
+.profile-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  background: #198f55;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-btn:hover {
+  background: #147a48;
+}
+
+.profile-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-buttons .profile-btn {
+  flex: 1;
+}
+
+.cancel-btn {
+  flex: 1;
+  border: 1px solid #198f55;
+  border-radius: 8px;
+  background: white;
+  color: #198f55;
+  cursor: pointer;
+}
+
+.success-message {
+  background: #eaf8f0;
+  color: #198f55;
+  border: 1px solid #b8dfc9;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  background: #fff4f4;
+  color: #d93636;
+  border: 1px solid #efb4b4;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
