@@ -1,0 +1,223 @@
+/* =========================================================
+   GoGreen Category Slider — 2026 Sustainable Luxury UI
+   ========================================================= */
+
+.category-slider-section {
+  padding: 5rem 0;
+  background-color: var(--color-cream-soft);
+  position: relative;
+}
+
+.category-slider-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2D6A4F;
+  background: var(--color-mint);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(45, 106, 79, 0.15);
+}
+
+.category-slider-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  letter-spacing: -0.02em;
+}
+
+.category-slider-subtitle {
+  font-size: 0.96rem;
+  color: var(--color-text-secondary);
+  max-width: 620px;
+}
+
+.category-slider-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.category-slider-all-link:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(23, 76, 60, 0.2);
+}
+
+.cat-slider-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cat-slider-nav-btn:hover {
+  background: #2D6A4F;
+  color: #ffffff;
+  border-color: #2D6A4F;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+}
+
+.category-slider-viewport {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 0.25rem 1rem;
+  margin: 0 -0.25rem;
+}
+
+.category-slider-track {
+  display: flex;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.category-slider-item {
+  padding: 0 0.65rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.category-slider-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  box-shadow: var(--shadow-xs);
+  height: 100%;
+}
+
+.category-slider-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(23, 76, 60, 0.16);
+  border-color: rgba(23, 76, 60, 0.35);
+}
+
+.category-slider-img-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 65%;
+  overflow: hidden;
+  background: var(--color-sage-subtle);
+}
+
+.category-slider-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-slider-card:hover .category-slider-img {
+  transform: scale(1.08);
+}
+
+.category-slider-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(14, 53, 42, 0.25) 100%);
+  opacity: 0.6;
+}
+
+.category-slider-body {
+  padding: 1.25rem 1.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+
+.category-slider-card-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.35rem;
+}
+
+.category-slider-card-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.15rem;
+  flex-grow: 1;
+}
+
+.category-slider-link-btn {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: gap var(--transition-fast);
+}
+
+.category-slider-card:hover .category-slider-link-btn {
+  gap: 0.65rem;
+}
+
+.cat-dot-btn {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-border);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cat-dot-btn.active {
+  width: 24px;
+  border-radius: 6px;
+  background: var(--color-primary);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 575.98px) {
+  .category-slider-item {
+    padding: 0 0.35rem;
+  }
+  .category-slider-title {
+    font-size: 1.45rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-slider-track {
+    transition: none !important;
+  }
+}

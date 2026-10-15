@@ -1,0 +1,498 @@
+/* =========================================================
+   GoGreen Design System — 2026 Sustainable Luxury Palette
+   ========================================================= */
+
+:root {
+  /* Brand Forest & Emerald Greens */
+  --color-primary: #174C3C;
+  --color-primary-dark: #0E352A;
+  --color-primary-light: #21634F;
+  --color-emerald: #10B981;
+  --color-emerald-dark: #059669;
+  --color-emerald-light: #D1FAE5;
+  --color-mint: #E8F5EC;
+  --color-mint-subtle: #F2F9F4;
+  --color-sage: #7C9F83;
+  --color-sage-light: #E8F0E7;
+  --color-sage-subtle: #F4F7F3;
+
+  /* Surfaces & Backgrounds */
+  --color-cream: #F6F5EE;
+  --color-cream-soft: #FAF9F5;
+  --color-white: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F6FAF7;
+
+  /* Text Hierarchy */
+  --color-text-main: #1D2621;
+  --color-text-secondary: #58665C;
+  --color-text-muted: #859489;
+
+  /* Borders & Dividers */
+  --color-border: #E2E8E0;
+  --color-border-light: #EDF2EC;
+  --color-border-focus: #174C3C;
+
+  /* Accents */
+  --color-discount: #D76953;
+  --color-discount-bg: #FDF1ED;
+  --color-accent-amber: #D9822B;
+  --color-accent-amber-light: #FEF6EC;
+  --color-accent-earth: #785A46;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  /* Soft Ambient Green-Tinted Shadows */
+  --shadow-xs: 0 1px 3px rgba(14, 53, 42, 0.04);
+  --shadow-sm: 0 3px 12px rgba(14, 53, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(14, 53, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(14, 53, 42, 0.12);
+  --shadow-hover: 0 14px 32px rgba(23, 76, 60, 0.16);
+  --shadow-focus: 0 0 0 3px rgba(23, 76, 60, 0.18);
+
+  /* Border Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 0.28s cubic-bezier(0.2, 0, 0, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base Global Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: var(--color-cream-soft);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: visible;
+}
+
+/* Headings with Refined Font Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.font-display {
+  font-family: var(--font-display) !important;
+}
+
+p {
+  color: var(--color-text-secondary);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Accessible Focus Outlines */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Primary Button Styling */
+.btn-gogreen-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white) !important;
+  border: 1px solid var(--color-primary);
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-base), background var(--transition-base);
+  box-shadow: 0 4px 14px rgba(23, 76, 60, 0.22);
+  translate: 0 0;
+}
+
+.btn-gogreen-primary:hover {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(14, 53, 42, 0.3);
+}
+
+.btn-gogreen-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(14, 53, 42, 0.25);
+}
+
+.btn-gogreen-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary Button Styling */
+.btn-gogreen-secondary {
+  background-color: transparent;
+  color: var(--color-primary) !important;
+  border: 1.5px solid var(--color-primary);
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  translate: 0 0;
+}
+
+.btn-gogreen-secondary:hover {
+  background-color: var(--color-sage-light);
+  border-color: var(--color-primary-dark);
+  color: var(--color-primary-dark) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-gogreen-secondary:active {
+  transform: translateY(0);
+}
+
+/* Badges */
+.badge-eco {
+  background-color: var(--color-sage-light);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(23, 76, 60, 0.08);
+}
+
+.badge-discount-coral {
+  background: linear-gradient(135deg, var(--color-discount) 0%, #c4543d 100%);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(215, 105, 83, 0.3);
+}
+
+.badge-stock-in {
+  background-color: var(--color-mint-subtle);
+  color: var(--color-emerald-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-stock-out {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Terracotta / Earthy Luxury Button (from Botanic House Reference) */
+.btn-terracotta {
+  background: #9E7B5C;
+  color: #ffffff !important;
+  border: 1px solid #9E7B5C;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(158, 123, 92, 0.25);
+}
+
+.btn-terracotta:hover {
+  background: #896749;
+  border-color: #896749;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(158, 123, 92, 0.35);
+}
+
+.btn-terracotta:active {
+  transform: translateY(0);
+}
+
+/* Care & Botanical Attribute Badges (from Botanic House & Planternity References) */
+.badge-care-attribute {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  background-color: #f7faf7;
+  border: 1px solid #e1ebe3;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+.badge-care-attribute i {
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+/* Floating Telemetry Badges (from PlantZone Reference) */
+.floating-telemetry-badge {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 76, 60, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.95rem;
+  box-shadow: 0 8px 24px rgba(14, 53, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  z-index: 3;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  transition: transform var(--transition-fast);
+  animation: floatSubtle 4s ease-in-out infinite alternate;
+}
+
+.floating-telemetry-badge:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+@keyframes floatSubtle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+.floating-telemetry-badge .badge-icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: var(--color-mint);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* Circular Heart Button (from Botanic House Reference) */
+.btn-circle-heart {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #d4ddd5;
+  background-color: #ffffff;
+  color: #55695b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-circle-heart:hover, .btn-circle-heart.is-active {
+  border-color: #d76953;
+  color: #d76953;
+  background-color: #fff8f6;
+  transform: scale(1.06);
+}
+
+.badge-stock-out {
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* =========================================================
+   Scroll Reveal Animations (Native IntersectionObserver)
+   ========================================================= */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+
+/* =========================================================
+   Skeleton Shimmer Placeholders
+   ========================================================= */
+.skeleton-box {
+  position: relative;
+  overflow: hidden;
+  background-color: #eaf0eb;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.skeleton-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+}
+
+/* Custom Nature Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sage);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

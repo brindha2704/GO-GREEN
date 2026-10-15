@@ -1,0 +1,158 @@
+/* =========================================================
+   GoGreen Footer Styling — 2026 Sustainable Luxury UI
+   ========================================================= */
+
+.gogreen-footer-modern {
+  background: radial-gradient(ellipse at 50% 0%, rgba(27, 88, 69, 0.25) 0%, transparent 60%),
+              linear-gradient(180deg, var(--color-primary-dark) 0%, #0A261E 100%);
+  color: var(--color-white);
+  padding: 4.5rem 0 2rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-white);
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: opacity 0.2s ease;
+}
+
+.footer-brand-title:hover {
+  opacity: 0.92;
+}
+
+.footer-brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm, 8px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #0E352A;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.text-emerald {
+  color: var(--color-emerald) !important;
+}
+
+.footer-brand-bio {
+  color: #B2C4B5;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  margin-bottom: 1.35rem;
+  max-width: 380px;
+}
+
+.footer-location-text {
+  font-size: 0.86rem;
+  color: #B2C4B5;
+}
+
+.footer-heading {
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-sage);
+  margin-bottom: 1.35rem;
+}
+
+.footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-link-item a {
+  color: #B2C4B5;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-link-item a:hover {
+  color: var(--color-white);
+  transform: translateX(4px);
+}
+
+/* Eco Box in Footer */
+.footer-eco-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.footer-eco-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: #E2ECE2;
+  margin-bottom: 0.65rem;
+}
+
+.footer-eco-line i {
+  color: var(--color-emerald);
+  font-size: 1.15rem;
+}
+
+.badge-footer-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: #D1E0D3;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Bottom Bar */
+.footer-bottom-bar {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: #8DA190;
+}
+
+.footer-bottom-link {
+  color: #8DA190;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-bottom-link:hover {
+  color: var(--color-white);
+}
+
+.footer-bottom-admin-link {
+  color: var(--color-emerald) !important;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color var(--transition-fast);
+}
+
+.footer-bottom-admin-link:hover {
+  color: var(--color-white) !important;
+}

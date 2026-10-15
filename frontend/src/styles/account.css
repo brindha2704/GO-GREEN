@@ -1,0 +1,182 @@
+/* =========================================================
+   GoGreen Account Styling — 2026 Sustainable Luxury UI
+   ========================================================= */
+
+.account-view-page {
+  background-color: var(--color-cream-soft);
+  min-height: 100vh;
+  padding: 2.5rem 0 5rem;
+}
+
+.account-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.account-breadcrumb a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.account-breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.account-breadcrumb i {
+  font-size: 0.72rem;
+}
+
+.account-breadcrumb span.current {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.account-header-box {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin-bottom: 2.5rem;
+}
+
+.account-avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-mint) 0%, var(--color-sage-light) 100%);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: inset 0 0 0 1px rgba(23, 76, 60, 0.12);
+  flex-shrink: 0;
+}
+
+.account-header-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.02em;
+}
+
+.account-header-subtitle {
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Profile Card */
+.account-profile-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+.account-profile-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--color-border-light);
+}
+
+.account-info-box {
+  background: var(--color-cream-soft);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.account-info-box:hover {
+  border-color: rgba(23, 76, 60, 0.2);
+  background-color: var(--color-mint-subtle);
+}
+
+.account-info-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.account-info-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+/* Nav Shortcuts */
+.account-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.account-nav-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  translate: 0 0;
+  transition: translate var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.account-nav-card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(23, 76, 60, 0.25);
+}
+
+.account-nav-icon-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-mint) 0%, var(--color-sage-light) 100%);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.account-nav-icon-wrap.wishlist-theme {
+  background: #fdf0f0;
+  color: #dc3545;
+}
+
+.account-nav-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.2rem;
+}
+
+.account-nav-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
