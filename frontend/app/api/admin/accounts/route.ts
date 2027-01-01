@@ -53,12 +53,12 @@ export async function POST(request: NextRequest) {
     const password = typeof body.password === "string" ? body.password : "";
 
     if (
-      username.length < 3 ||
-      username.length > 40 ||
-      !/^[a-zA-Z0-9_.-]+$/.test(username)
+      username.length < 1 ||
+      username.length > 5 ||
+      !/^[a-zA-Z]+$/.test(username)
     ) {
       return NextResponse.json(
-        { message: "Username must be 3–40 characters using letters, numbers, _, . or -." },
+        { message: "Username must be 1–5 letters only." },
         { status: 400 }
       );
     }

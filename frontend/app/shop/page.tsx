@@ -255,8 +255,16 @@ export default function ShopPage() {
       const id = Number(pendingProductId);
       if (!Number.isFinite(id) || !products.some((product) => product.id === id)) {
         localStorage.removeItem("go-green-pending-cart-product");
+        localStorage.removeItem("go-green-pending-cart-quantity");
         return;
       }
+      const savedQuantity = Number(
+        localStorage.getItem("go-green-pending-cart-quantity") ?? "1"
+      );
+      const quantity =
+        Number.isSafeInteger(savedQuantity) && savedQuantity > 0
+          ? savedQuantity
+          : 1;
 
       const { data: { session } } = await supabase.auth.getSession();
       if (!session?.access_token) return;
@@ -267,7 +275,7 @@ export default function ShopPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ product_id: id, quantity: 1 }),
+        body: JSON.stringify({ product_id: id, quantity }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to save cart item.");
@@ -275,12 +283,13 @@ export default function ShopPage() {
       setCart((current) => {
         const existing = current.find((item) => item.id === id);
         if (existing) {
-          return current.map((item) => item.id === id ? { ...item, quantity: item.quantity + 1 } : item);
+          return current.map((item) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item);
         }
-        return [...current, { id, quantity: 1 }];
+        return [...current, { id, quantity }];
       });
 
       localStorage.removeItem("go-green-pending-cart-product");
+      localStorage.removeItem("go-green-pending-cart-quantity");
       setNotice("Product added to cart");
     }
 
@@ -390,6 +399,7 @@ export default function ShopPage() {
 
       if (!user) {
         localStorage.setItem("go-green-pending-cart-product", String(id));
+        localStorage.setItem("go-green-pending-cart-quantity", "1");
         router.push("/login?next=shop");
         return;
       }
@@ -812,8 +822,13 @@ export default function ShopPage() {
               return (
                 <article
                   key={product.id}
-                  className="group overflow-hidden rounded-xl border border-emerald-500/35 bg-[#073626] text-[#f5f0df] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#dfbd6b] hover:shadow-lg"
+                  className="group relative overflow-hidden rounded-xl border border-emerald-500/35 bg-[#073626] text-[#f5f0df] shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#dfbd6b] hover:shadow-lg"
                 >
+                  <Link
+                    href={`/shop/${product.id}`}
+                    aria-label={`View ${product.name}`}
+                    className="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dfbd6b]"
+                  />
                   <div className="relative">
                     <ProductPhoto product={product} />
 
@@ -823,7 +838,7 @@ export default function ShopPage() {
                         saved ? "Remove from wishlist" : "Add to wishlist"
                       }
                       aria-pressed={saved}
-                      className={`absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full text-xl transition ${
+                      className={`absolute right-2 top-2 z-20 flex h-9 w-9 items-center justify-center rounded-full text-xl transition ${
                         saved
                           ? "bg-[#e4c56e] text-[#172315]"
                           : "bg-[#03150e]/90 text-white hover:bg-[#e4c56e] hover:text-[#172315]"
@@ -833,7 +848,7 @@ export default function ShopPage() {
                     </button>
                   </div>
 
-                  <div className="p-3 sm:p-4">
+                  <div className="pointer-events-none relative p-3 sm:p-4">
                     <p className="text-[9px] uppercase tracking-wider text-white/65">
                       {product.category}
                     </p>
@@ -866,7 +881,7 @@ export default function ShopPage() {
 
                     <button
                       onClick={() => addToCart(product.id)}
-                      className="mt-4 w-full rounded-lg border border-[#dfbd6b]/60 bg-[#0a2d21] px-3 py-3 text-xs font-semibold text-[#f5f0df] transition hover:bg-[#dfbd6b] hover:text-[#061810]"
+                      className="pointer-events-auto relative z-20 mt-4 w-full rounded-lg border border-[#dfbd6b]/60 bg-[#0a2d21] px-3 py-3 text-xs font-semibold text-[#f5f0df] transition hover:bg-[#dfbd6b] hover:text-[#061810]"
                     >
                       {cartItem ? "Add Another" : "Add to Cart"}
                     </button>

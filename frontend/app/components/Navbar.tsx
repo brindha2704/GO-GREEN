@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -32,7 +33,19 @@ export default function Navbar() {
 
   return (
     <nav className="flex flex-wrap items-center justify-between gap-4 bg-[#061b12] px-6 py-4 text-[#f5f0df]">
-      <Link href="/shop" className="text-2xl font-bold text-[#e5c36b]">
+      <Link
+        href="/shop"
+        aria-label="GoGreen home"
+        className="flex items-center gap-2 text-2xl font-bold text-[#e5c36b]"
+      >
+        <Image
+          src="/images/logo.png.jpeg"
+          alt=""
+          width={42}
+          height={42}
+          priority
+          className="h-10 w-10 rounded-lg object-cover"
+        />
         GoGreen
       </Link>
 

@@ -4,6 +4,42 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
+
+function AdminMenuIcon({ name }: { name: string }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (name) {
+    case "dashboard":
+      return <svg {...common}><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>;
+    case "orders":
+      return <svg {...common}><path d="M7 3h10l3 3v15H4V3h3Z" /><path d="M14 3v4h6M8 12h8M8 16h8" /></svg>;
+    case "products":
+      return <svg {...common}><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 7 9 5 9-5M3 7v10l9 5 9-5V7M12 12v10" /></svg>;
+    case "users":
+      return <svg {...common}><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+    case "categories":
+      return <svg {...common}><path d="M12 3 21 8l-9 5-9-5 9-5Z" /><path d="m3 8 9 5 9-5M3 8v8l9 5 9-5V8" /></svg>;
+    case "inventory":
+      return <svg {...common}><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" /><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9" /></svg>;
+    case "payments":
+      return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>;
+    case "reports":
+      return <svg {...common}><path d="M3 3v18h18" /><path d="m7 14 4-4 3 3 6-7" /></svg>;
+    default:
+      return <svg {...common}><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><path d="M8 12h8M8 8h5" /></svg>;
+  }
+}
+
 type OrderItem = {
   id?: string | number;
   product_name?: string;
@@ -223,114 +259,210 @@ export default function AdminOrdersPage() {
   ).length;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#03170f] text-[#f5f0df]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-cover bg-center"
+    <main
+      className="min-h-screen bg-[#f7f8f8] text-[#20272b]"
+      style={{ display: "flex", width: "100%", minWidth: 0, overflowX: "hidden" }}
+    >
+      {/* Sidebar matching the Go-Green dashboard navigation */}
+      <aside
+        className="shrink-0 border-r border-[#dce2e4] bg-white"
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(3,23,15,.78),rgba(3,23,15,.94)),url('/images/hero/Golden%20Coconut%20Palm%20Canopy.png')",
+          width: "248px",
+          minWidth: "248px",
+          minHeight: "100vh",
+          flex: "0 0 248px",
         }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1600px] p-5 sm:p-8">
-        <Link
-          href="/admin/dashboard"
-          className="text-sm text-[#e4c56e] hover:text-white"
-        >
-          ← Back to Dashboard
-        </Link>
-
-        <header className="mt-8 flex flex-wrap items-center justify-between gap-5 border-b border-[#e4c56e]/20 pb-8">
-          <div className="flex items-center gap-4">
-            <img
-              src="/images/logo.png.jpeg"
-              alt="Go-Green logo"
-              className="h-16 w-16 rounded-xl object-contain"
-            />
-
-            <div>
-              <p className="text-xs font-bold tracking-[0.3em] text-[#e4c56e]">
-                GO-GREEN SHOP
-              </p>
-              <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-                Order Management
-              </h1>
-              <p className="mt-2 text-sm text-white/60">
-                Manage customer orders and delivery status.
-              </p>
-            </div>
+      >
+        <div className="flex h-[100px] items-center gap-3 border-b border-[#e4e8e9] px-5">
+          <img
+            src="/images/logo.png.jpeg"
+            alt="Go-Green logo"
+            className="h-12 w-12 rounded-xl object-contain"
+          />
+          <div>
+            <p className="text-[18px] font-bold tracking-tight text-[#20272b]">
+              GO-GREEN
+            </p>
+            <p className="text-[12px] font-medium tracking-[0.12em] text-[#64836a]">
+              ADMIN PANEL
+            </p>
           </div>
+        </div>
 
-          <button
-            type="button"
-            onClick={() => void loadOrders()}
-            disabled={loading}
-            className="rounded-xl bg-[#e4c56e] px-6 py-3 font-semibold text-[#102116] hover:bg-[#f0d98c] disabled:opacity-50"
-          >
-            {loading ? "Loading..." : "Refresh Orders"}
-          </button>
+        <nav className="px-5 py-7">
+          <p className="mb-4 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#929a9e]">
+            MAIN MENU
+          </p>
+
+          <div className="flex flex-col gap-2">
+            {[
+              { label: "Dashboard", href: "/admin/dashboard", icon: "dashboard" },
+              { label: "Orders", href: "/admin/orders", icon: "orders" },
+              { label: "Products", href: "/admin/products", icon: "products" },
+              { label: "Admin Accounts", href: "/admin/accounts", icon: "users" },
+              { label: "Customers", href: "/admin/customers", icon: "users" },
+              { label: "Categories", href: "/admin/categories", icon: "categories" },
+              { label: "Inventory", href: "/admin/inventory", icon: "inventory" },
+              { label: "Payments", href: "/admin/payments", icon: "payments" },
+              { label: "Reports", href: "/admin/reports", icon: "reports" },
+              { label: "Reviews & Enquiries", href: "/admin/reviews", icon: "reviews" },
+            ].map((item) => {
+              const active = item.label === "Orders";
+
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex min-h-[50px] items-center gap-3 rounded-xl border px-3 text-[14px] transition-colors duration-150 ${
+                    active
+                      ? "border-[#cfe4ca] bg-[#e6f2e3] font-medium text-[#426b49]"
+                      : "border-transparent text-[#788187] hover:bg-[#f5f8f5] hover:text-[#283238]"
+                  }`}
+                >
+                  <span className="flex w-5 shrink-0 items-center justify-center">
+                    <AdminMenuIcon name={item.icon} />
+                  </span>
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#b9dcae]" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      </aside>
+
+      {/* Main content area must remain beside the sidebar */}
+      <section className="min-w-0 flex-1" style={{ flex: "1 1 0%", minWidth: 0 }}>
+        <header className="flex min-h-[100px] flex-col justify-center gap-4 border-b border-[#dce2e4] bg-white px-8 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-[12px] font-medium uppercase tracking-wide text-[#8a9397]">
+              Administration / Orders
+            </p>
+            <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-tight text-[#20272b]">
+              Order Management
+            </h1>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search orders..."
+              aria-label="Search orders"
+              className="w-full rounded-xl border border-[#dce2e4] bg-[#f8f9f9] px-4 py-2.5 text-[13px] text-[#20272b] outline-none placeholder:text-[#a0a8ab] focus:border-[#a8cba2] sm:w-[195px]"
+            />
+            <button
+              type="button"
+              onClick={() => void loadOrders()}
+              disabled={loading}
+              className="rounded-xl border border-[#dcebd8] bg-white px-5 py-2.5 text-[13px] font-medium text-[#527b59] transition hover:bg-[#f4faf2] disabled:opacity-50"
+            >
+              {loading ? "Refreshing..." : "Refresh"}
+            </button>
+          </div>
         </header>
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-6 break-words rounded-xl border border-red-400/40 bg-red-950/70 p-4 text-sm text-red-200"
-          >
-            {error}
-          </div>
-        )}
-
-        <section className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {[
-            { title: "Total Orders", value: orders.length },
-            { title: "Pending / Processing", value: pendingCount },
-            { title: "Delivered Orders", value: deliveredCount },
-          ].map((stat) => (
-            <article
-              key={stat.title}
-              className="rounded-2xl border p-6"
-              style={{
-                background: CARD,
-                borderColor: "rgba(228,197,110,0.2)",
-              }}
-            >
-              <p className="text-sm text-white/60">{stat.title}</p>
-              <p className="mt-3 text-3xl font-bold text-[#e4c56e]">
-                {stat.value}
-              </p>
-            </article>
-          ))}
-        </section>
-
-        <section
-          className="mt-6 rounded-2xl border p-5 sm:p-8"
-          style={{
-            background: CARD,
-            borderColor: "rgba(228,197,110,0.2)",
-          }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="mx-auto w-full max-w-[1600px] px-8 py-9">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-xl font-bold">Customer Orders</h2>
-              <p className="mt-2 text-sm text-white/55">
-                Total order value: {money(totalValue)}
+              <p className="text-[14px] font-medium text-[#527b59]">
+                Store performance
+              </p>
+              <h2 className="mt-2 text-[36px] font-semibold leading-tight tracking-tight text-[#20272b]">
+                Order Management
+              </h2>
+              <p className="mt-2 text-[14px] text-[#879095]">
+                Here is what is happening with your store orders.
               </p>
             </div>
+            <Link
+              href="/admin/dashboard"
+              className="text-[13px] font-medium text-[#527b59] transition hover:text-[#315b3c]"
+            >
+              ← Back to dashboard
+            </Link>
+          </div>
 
-            <div className="flex flex-wrap gap-3">
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search orders..."
-                className="w-full rounded-xl border border-[#e4c56e]/25 bg-black/20 px-4 py-3 text-sm outline-none placeholder:text-white/40 focus:border-[#e4c56e] sm:w-64"
-              />
+          {error && (
+            <div
+              role="alert"
+              className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-800"
+            >
+              {error}
+            </div>
+          )}
 
+          <section
+            className="mb-6 grid gap-4"
+            style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
+          >
+            {[
+              {
+                title: "Total Revenue",
+                value: money(totalValue),
+                description: "Total recorded order values",
+                icon: "↗",
+              },
+              {
+                title: "Total Orders",
+                value: orders.length,
+                description: "Orders returned by your database",
+                icon: "▤",
+              },
+              {
+                title: "Pending Orders",
+                value: pendingCount,
+                description: "Orders awaiting completion",
+                icon: "◇",
+              },
+              {
+                title: "Completed Orders",
+                value: deliveredCount,
+                description: "Delivered or completed orders",
+                icon: "♧",
+              },
+            ].map((stat) => (
+              <article
+                key={stat.title}
+                className="rounded-2xl border border-[#e0e4e5] bg-white p-5 shadow-[0_1px_3px_rgba(20,35,30,0.025)]"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-[14px] text-[#899196]">{stat.title}</p>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#d5e4d2] bg-[#e7f1e5] text-[22px] text-[#527b59]">
+                    {stat.icon}
+                  </span>
+                </div>
+                <p className="mt-3 break-words text-[32px] font-semibold leading-none tracking-tight text-[#20272b]">
+                  {stat.value}
+                </p>
+                <p className="mt-4 text-[12px] text-[#9aa1a4]">
+                  {stat.description}
+                </p>
+              </article>
+            ))}
+          </section>
+
+          <section className="overflow-hidden rounded-2xl border border-[#e0e4e5] bg-white shadow-[0_1px_3px_rgba(20,35,30,0.025)]">
+            <div className="flex flex-col gap-4 border-b border-[#e8ecec] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div>
+                <h3 className="text-[19px] font-semibold text-[#20272b]">
+                  Customer Orders
+                </h3>
+                <p className="mt-1 text-[13px] text-[#8b9498]">
+                  Total order value: {money(totalValue)}
+                </p>
+                <p className="mt-1 text-[12px] text-[#a0a7aa]">
+                  Showing {filteredOrders.length} of {orders.length} orders
+                </p>
+              </div>
               <select
                 value={filter}
                 onChange={(event) => setFilter(event.target.value)}
-                className="rounded-xl border border-[#e4c56e]/25 bg-[#061810] px-4 py-3 text-sm outline-none"
+                aria-label="Filter orders by status"
+                className="rounded-xl border border-[#dce2e4] bg-white px-4 py-2.5 text-[13px] text-[#465158] outline-none focus:border-[#a8cba2]"
               >
                 <option value="all">All statuses</option>
                 {STATUSES.map((status) => (
@@ -340,172 +472,205 @@ export default function AdminOrdersPage() {
                 ))}
               </select>
             </div>
-          </div>
 
-          {loading ? (
-            <p className="py-12 text-center text-white/60">
-              Loading orders...
-            </p>
-          ) : filteredOrders.length === 0 ? (
-            <p className="py-12 text-center text-white/60">
-              No orders found.
-            </p>
-          ) : (
-            <div className="mt-7 space-y-5">
-              {filteredOrders.map((order) => {
-                const status = getStatus(order);
-                const updating = updatingId === String(order.id);
+            {loading ? (
+              <div className="px-5 py-16 text-center text-[13px] text-[#879095]">
+                Loading orders...
+              </div>
+            ) : filteredOrders.length === 0 ? (
+              <div className="px-5 py-16 text-center text-[13px] text-[#879095]">
+                No orders found.
+              </div>
+            ) : (
+              <div className="divide-y divide-[#edf0f0]">
+                {filteredOrders.map((order) => {
+                  const status = getStatus(order);
+                  const updating = updatingId === String(order.id);
 
-                return (
-                  <article
-                    key={String(order.id)}
-                    className="rounded-xl border border-white/10 bg-black/10 p-5"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
-                        <p className="font-semibold">
-                          Order #{String(order.id)}
-                        </p>
-
-                        <p className="mt-2 text-sm text-white/55">
-                          {order.created_at
-                            ? new Date(order.created_at).toLocaleString("en-IN")
-                            : "Date unavailable"}
-                        </p>
-
-                        {order.customer_name && (
-                          <p className="mt-2 text-sm">
-                            Customer: {order.customer_name}
+                  return (
+                    <article
+                      key={String(order.id)}
+                      className="px-5 py-5 transition hover:bg-[#fcfdfc] sm:px-6"
+                    >
+                      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h4 className="break-all text-[15px] font-semibold text-[#252e33]">
+                              Order #{String(order.id)}
+                            </h4>
+                            <span
+                              className={`inline-flex rounded-full border px-3 py-1 text-[11px] font-medium capitalize ${getStatusClass(status)}`}
+                            >
+                              {status.replaceAll("_", " ")}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[12px] text-[#929a9e]">
+                            {order.created_at
+                              ? new Date(order.created_at).toLocaleString("en-IN")
+                              : "Date unavailable"}
                           </p>
-                        )}
+                          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                            {order.customer_name && (
+                              <p className="text-[#657177]">
+                                <span className="font-medium text-[#3c474d]">
+                                  Customer:
+                                </span>{" "}
+                                {order.customer_name}
+                              </p>
+                            )}
+                            {order.phone && (
+                              <p className="text-[#657177]">
+                                <span className="font-medium text-[#3c474d]">
+                                  Phone:
+                                </span>{" "}
+                                {order.phone}
+                              </p>
+                            )}
+                          </div>
+                        </div>
 
-                        {order.phone && (
-                          <p className="mt-1 text-sm text-white/60">
-                            Phone: {order.phone}
+                        <div className="xl:min-w-[150px] xl:text-right">
+                          <p className="text-[12px] text-[#929a9e]">Order amount</p>
+                          <p className="mt-1 text-[22px] font-semibold text-[#20272b]">
+                            {money(order.total_amount)}
                           </p>
-                        )}
+                        </div>
                       </div>
 
-                      <div className="text-right">
-                        <p className="text-xl font-bold text-[#e4c56e]">
-                          {money(order.total_amount)}
-                        </p>
+                      <div className="mt-5 grid gap-4 border-t border-[#edf0f0] pt-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+                        <div className="min-w-0">
+                          <div className="mb-3 flex items-center justify-between">
+                            <p className="text-[13px] font-semibold text-[#39454a]">
+                              Order Items
+                            </p>
+                            <span className="text-[11px] text-[#9aa2a5]">
+                              {order.items?.length ?? 0} item(s)
+                            </span>
+                          </div>
 
-                        <span
-                          className={`mt-3 inline-flex rounded-full border px-3 py-1 text-xs capitalize ${getStatusClass(status)}`}
-                        >
-                          {status.replaceAll("_", " ")}
-                        </span>
+                          {order.items && order.items.length > 0 ? (
+                            <ul className="grid gap-2 sm:grid-cols-2">
+                              {order.items.map((item, index) => {
+                                const imageUrl = getItemImage(item);
+                                const itemName =
+                                  item.product_name ||
+                                  item.name ||
+                                  item.products?.name ||
+                                  "Product";
+
+                                return (
+                                  <li
+                                    key={String(item.id ?? index)}
+                                    className="flex min-w-0 items-center gap-3 rounded-xl border border-[#e7ebeb] bg-[#fafbfb] p-3"
+                                  >
+                                    <div className="flex h-[66px] w-[66px] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e5e9e9] bg-white">
+                                      {imageUrl ? (
+                                        <img
+                                          src={imageUrl}
+                                          alt={itemName}
+                                          loading="lazy"
+                                          className="h-full w-full object-contain"
+                                          onError={(event) => {
+                                            event.currentTarget.style.display = "none";
+                                          }}
+                                        />
+                                      ) : (
+                                        <span className="px-1 text-center text-[10px] text-[#929a9e]">
+                                          Image unavailable
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <p className="truncate text-[13px] font-medium text-[#354147]">
+                                        {itemName}
+                                      </p>
+                                      <p className="mt-1 text-[12px] text-[#899398]">
+                                        Quantity: {item.quantity ?? 1}
+                                      </p>
+                                      {item.price !== undefined && (
+                                        <p className="mt-1 text-[12px] font-medium text-[#527b59]">
+                                          {money(item.price)} each
+                                        </p>
+                                      )}
+                                    </div>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          ) : (
+                            <p className="rounded-xl bg-[#fafbfb] px-4 py-4 text-[12px] text-[#929a9e]">
+                              No item details available.
+                            </p>
+                          )}
+                        </div>
+
+                        <aside className="rounded-xl border border-[#e4e9e6] bg-[#fbfcfb] p-4">
+                          <p className="text-[13px] font-semibold text-[#39454a]">
+                            Payment Details
+                          </p>
+                          {order.payment_method && (
+                            <p className="mt-3 text-[12px] text-[#7c878c]">
+                              Payment method:{" "}
+                              <span className="font-medium text-[#3d484e]">
+                                {order.payment_method}
+                              </span>
+                            </p>
+                          )}
+                          {order.payment_status && (
+                            <p className="mt-2 text-[12px] text-[#7c878c]">
+                              Payment status:{" "}
+                              <span className="font-medium text-[#3d484e]">
+                                {order.payment_status}
+                              </span>
+                            </p>
+                          )}
+                          {!order.payment_method && !order.payment_status && (
+                            <p className="mt-3 text-[12px] text-[#929a9e]">
+                              No payment information available.
+                            </p>
+                          )}
+
+                          <div className="mt-4 border-t border-[#e8ece9] pt-3">
+                            <label
+                              htmlFor={`status-${order.id}`}
+                              className="mb-2 block text-[12px] font-medium text-[#59666b]"
+                            >
+                              Update order status
+                            </label>
+                            <select
+                              id={`status-${order.id}`}
+                              value={status}
+                              disabled={updating}
+                              onChange={(event) =>
+                                void updateStatus(order.id, event.target.value)
+                              }
+                              className="w-full rounded-lg border border-[#dce4df] bg-white px-3 py-2.5 text-[12px] capitalize text-[#354147] outline-none focus:border-[#a8cba2] disabled:opacity-50"
+                            >
+                              {!STATUSES.includes(status) && (
+                                <option value={status}>{status}</option>
+                              )}
+                              {STATUSES.map((option) => (
+                                <option key={option} value={option}>
+                                  {option.charAt(0).toUpperCase() + option.slice(1)}
+                                </option>
+                              ))}
+                            </select>
+                            {updating && (
+                              <p className="mt-2 text-[11px] text-[#527b59]">
+                                Updating status...
+                              </p>
+                            )}
+                          </div>
+                        </aside>
                       </div>
-                    </div>
-
-                    <div className="mt-5 border-t border-white/10 pt-4">
-                      <p className="text-sm font-semibold text-[#e4c56e]">
-                        Order Items
-                      </p>
-
-                      {order.items && order.items.length > 0 ? (
-                        <ul className="mt-3 space-y-3">
-                          {order.items.map((item, index) => {
-                            const imageUrl = getItemImage(item);
-                            const itemName =
-                              item.product_name || item.name || item.products?.name || "Product";
-
-                            return (
-                              <li
-                                key={String(item.id ?? index)}
-                                className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-white/80"
-                              >
-                                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#123426]">
-                                  {imageUrl ? (
-                                    <img
-                                      src={imageUrl}
-                                      alt={itemName}
-                                      loading="lazy"
-                                      className="h-full w-full object-contain"
-                                      onError={(event) => {
-                                        event.currentTarget.style.display = "none";
-                                      }}
-                                    />
-                                  ) : (
-                                    <span className="px-1 text-center text-[10px] text-white/45">Image unavailable</span>
-                                  )}
-                                </div>
-                                <div className="min-w-0 flex-1">
-                                  <p className="font-semibold text-white">{itemName}</p>
-                                  <p className="mt-1 text-white/60">Quantity: {item.quantity ?? 1}</p>
-                                  {item.price !== undefined && (
-                                    <p className="mt-1 font-medium text-[#e4c56e]">{money(item.price)} each</p>
-                                  )}
-                                </div>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : (
-                        <p className="mt-2 text-sm text-white/45">
-                          No item details available.
-                        </p>
-                      )}
-
-                      {order.payment_method && (
-                        <p className="mt-4 text-sm text-white/60">
-                          Payment method: {order.payment_method}
-                        </p>
-                      )}
-
-                      {order.payment_status && (
-                        <p className="mt-2 text-sm text-white/60">
-                          Payment status: {order.payment_status}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
-                      <label
-                        htmlFor={`status-${order.id}`}
-                        className="text-sm text-white/70"
-                      >
-                        Change status
-                      </label>
-
-                      <select
-                        id={`status-${order.id}`}
-                        value={status}
-                        disabled={updating}
-                        onChange={(event) =>
-                          void updateStatus(order.id, event.target.value)
-                        }
-                        className="rounded-lg border border-[#e4c56e]/30 bg-[#061810] px-3 py-2 text-sm capitalize outline-none focus:border-[#e4c56e] disabled:opacity-50"
-                      >
-                        {!STATUSES.includes(status) && (
-                          <option value={status}>{status}</option>
-                        )}
-
-                        {STATUSES.map((option) => (
-                          <option key={option} value={option}>
-                            {option.charAt(0).toUpperCase() + option.slice(1)}
-                          </option>
-                        ))}
-                      </select>
-
-                      {updating && (
-                        <span className="text-sm text-[#e4c56e]">
-                          Updating...
-                        </span>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        <footer className="py-8 text-center text-xs text-white/40">
-          Go-Green Shop Admin
-        </footer>
-      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+      </section>
     </main>
   );
 }

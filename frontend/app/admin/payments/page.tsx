@@ -416,22 +416,115 @@ export default function AdminPaymentsPage() {
           .payments-filter { width: 100%; }
           .payments-panel { padding: 13px; }
         }
-      `}</style>
 
-      <div className="payments-brand">
-        <img
-          className="payments-logo"
-          src="/images/logo.png.jpeg"
-          alt="GO-GREEN logo"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-        <div>
-          <div className="payments-brand-name">GO-GREEN</div>
-          <div className="payments-brand-subtitle">ADMIN PANEL</div>
-        </div>
-      </div>
+        .payments-page {
+          min-height: 100vh;
+          width: 100%;
+          padding: 38px clamp(18px, 4vw, 56px);
+          background: #f7f9f6;
+          color: #17231b;
+          font-family: 'Manrope', Arial, sans-serif;
+          background-image: none;
+        }
+        .payments-header { margin-bottom: 30px; align-items: center; }
+        .payments-title {
+          color: #17231b;
+          font-size: clamp(32px, 3.4vw, 42px);
+          letter-spacing: -1.2px;
+        }
+        .payments-description { color: #68766c; font-size: 16px; }
+        .payments-button {
+          padding: 14px 22px;
+          border: 1px solid #244d35;
+          border-radius: 10px;
+          background: #244d35;
+          color: #fff;
+          font-size: 15px;
+          font-weight: 700;
+        }
+        .payments-stats { gap: 20px; margin-bottom: 26px; }
+        .payments-stat {
+          padding: 25px;
+          border: 1px solid #e3e9e2;
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 5px 18px rgba(24, 48, 30, .045);
+          backdrop-filter: none;
+        }
+        .payments-stat-title { color: #68766c; font-size: 15px; font-weight: 600; }
+        .payments-stat-value {
+          margin-top: 14px;
+          color: #244d35;
+          font-size: clamp(28px, 3vw, 36px);
+          font-weight: 800;
+        }
+        .payments-panel {
+          padding: clamp(18px, 2.5vw, 28px);
+          border: 1px solid #e3e9e2;
+          border-radius: 17px;
+          background: #fff;
+          box-shadow: 0 5px 18px rgba(24, 48, 30, .045);
+          backdrop-filter: none;
+        }
+        .payments-toolbar { gap: 14px; margin-bottom: 24px; }
+        .payments-search, .payments-filter {
+          padding: 14px 15px;
+          border: 1px solid #dce5dc;
+          border-radius: 10px;
+          background: #fbfcfa;
+          color: #17231b;
+          font-size: 15px;
+          outline: none;
+        }
+        .payments-search:focus, .payments-filter:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .13);
+        }
+        .payments-search::placeholder { color: #8a968c; }
+        .payments-table { min-width: 940px; }
+        .payments-table th {
+          padding: 17px 14px;
+          color: #315d3c;
+          font-size: 14px;
+          background: #f5f8f4;
+          border-bottom: 1px solid #e1e9df;
+        }
+        .payments-table td {
+          padding: 17px 14px;
+          color: #344239;
+          font-size: 14px;
+          border-bottom: 1px solid #edf1ec;
+        }
+        .payments-table tbody tr:hover { background: #f8faf7; }
+        .payments-status {
+          padding: 6px 11px;
+          border: 1px solid #dce9dc;
+          border-radius: 20px;
+          background: #eef5ed;
+          color: #315d3c;
+          font-size: 12px;
+          font-weight: 700;
+        }
+        .payments-empty { color: #748177; font-size: 15px; }
+        .payments-error {
+          color: #a33d35;
+          background: #fff4f2;
+          border: 1px solid #f0d5d1;
+          border-radius: 10px;
+          font-size: 14px;
+        }
+        @media (max-width: 800px) {
+          .payments-page { padding: 24px 18px; }
+          .payments-stats { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+          .payments-page { padding: 18px 14px; }
+          .payments-toolbar { flex-direction: column; align-items: stretch; }
+          .payments-filter { width: 100%; }
+          .payments-panel { padding: 15px; }
+        }
+
+      `}</style>
 
       <header className="payments-header">
         <div>
@@ -546,17 +639,6 @@ export default function AdminPaymentsPage() {
           </div>
         )}
       </section>
-
-      <footer
-        style={{
-          padding: "24px 0 5px",
-          textAlign: "center",
-          color: "#819787",
-          fontSize: 11,
-        }}
-      >
-        GO-GREEN SHOP · Payments
-      </footer>
     </main>
   );
 }

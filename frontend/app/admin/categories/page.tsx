@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -125,45 +124,326 @@ export default function AdminCategoriesPage() {
   );
 
   return (
-    <main
-      className="min-h-screen bg-[#061810] bg-cover bg-center bg-fixed px-4 py-8 text-[#e4c56e] sm:px-8"
-      style={{ backgroundImage: "url('/images/hero/Golden Coconut Palm Canopy.png')" }}
-    >
-      {/* Dark overlay; no sidebar */}
-      <div className="fixed inset-0 -z-0 bg-[#061810]/80" />
+    <main className="categories-page">
+      <style>{`
+        * { box-sizing: border-box; }
 
-      <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Header and logo */}
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-5 border-b border-[#e4c56e]/20 pb-6">
-          <div className="flex items-center gap-4">
-            <img
-              src="/images/logo.png.jpeg"
-              alt="Go Green Shop logo"
-              className="h-16 w-16 rounded-lg object-contain"
-            />
+        .categories-page {
+          min-height: 100vh;
+          width: 100%;
+          padding: 38px clamp(22px, 4vw, 64px);
+          color: #17231b;
+          background: #f7f9f6;
+          font-family: Arial, Helvetica, sans-serif;
+        }
 
-            <div>
-              <h1 className="text-3xl font-bold">Product Categories</h1>
-              <p className="mt-2 text-sm text-gray-300">
-                View and manage categories used by your store.
-              </p>
-            </div>
+        .categories-container {
+          width: 100%;
+          max-width: 1240px;
+          margin: 0 auto;
+        }
+
+        .categories-header {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 20px;
+          margin-bottom: 30px;
+          padding-bottom: 25px;
+          border-bottom: 1px solid #e3eae2;
+        }
+
+        .categories-eyebrow {
+          margin-bottom: 10px;
+          color: #66836c;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+        }
+
+        .categories-title {
+          margin: 0;
+          color: #17231b;
+          font-size: clamp(32px, 3.5vw, 42px);
+          line-height: 1.2;
+          font-weight: 750;
+          letter-spacing: -1px;
+        }
+
+        .categories-description {
+          margin: 10px 0 0;
+          color: #69766c;
+          font-size: 16px;
+          line-height: 1.6;
+        }
+
+        .categories-button {
+          padding: 14px 22px;
+          border: 1px solid #244d35;
+          border-radius: 9px;
+          background: #244d35;
+          color: #fff;
+          font: inherit;
+          font-size: 15px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background .2s ease;
+        }
+
+        .categories-button:hover { background: #193d29; }
+        .categories-button:disabled { opacity: .6; cursor: not-allowed; }
+
+        .categories-alert {
+          margin-bottom: 22px;
+          padding: 16px 18px;
+          border-radius: 10px;
+          font-size: 15px;
+          line-height: 1.5;
+        }
+
+        .categories-error {
+          color: #a52f2f;
+          background: #fff1ef;
+          border: 1px solid #f2d2cd;
+        }
+
+        .categories-success {
+          color: #285d37;
+          background: #edf7ed;
+          border: 1px solid #d1e8d2;
+        }
+
+        .categories-panel {
+          padding: 28px;
+          border: 1px solid #e2e9e1;
+          border-radius: 14px;
+          background: #fff;
+          box-shadow: 0 3px 14px rgba(25, 55, 34, .035);
+        }
+
+        .categories-panel-title {
+          margin: 0;
+          color: #1b2a20;
+          font-size: 23px;
+          line-height: 1.3;
+          font-weight: 750;
+        }
+
+        .categories-panel-description {
+          margin: 8px 0 22px;
+          color: #78847a;
+          font-size: 15px;
+          line-height: 1.5;
+        }
+
+        .categories-form {
+          display: flex;
+          align-items: stretch;
+          gap: 14px;
+        }
+
+        .categories-input {
+          min-width: 0;
+          flex: 1;
+          padding: 15px 17px;
+          border: 1px solid #dce5dc;
+          border-radius: 9px;
+          background: #fff;
+          color: #17231b;
+          font: inherit;
+          font-size: 16px;
+          outline: none;
+        }
+
+        .categories-input::placeholder { color: #9aa49b; }
+        .categories-input:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .12);
+        }
+
+        .categories-help {
+          margin: 12px 0 0;
+          color: #7b877d;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+
+        .categories-list-panel { margin-top: 24px; }
+
+        .categories-list-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 18px;
+          margin-bottom: 22px;
+        }
+
+        .categories-count {
+          margin: 7px 0 0;
+          color: #78847a;
+          font-size: 15px;
+        }
+
+        .categories-search {
+          width: 100%;
+          max-width: 350px;
+          padding: 14px 16px;
+          border: 1px solid #dce5dc;
+          border-radius: 9px;
+          background: #fff;
+          color: #17231b;
+          font: inherit;
+          font-size: 15px;
+          outline: none;
+        }
+
+        .categories-search::placeholder { color: #9aa49b; }
+        .categories-search:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .12);
+        }
+
+        .categories-list {
+          display: grid;
+          gap: 13px;
+        }
+
+        .category-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 18px;
+          padding: 19px 20px;
+          border: 1px solid #e5ece4;
+          border-radius: 11px;
+          background: #fff;
+          transition: border-color .2s ease, background .2s ease;
+        }
+
+        .category-item:hover {
+          border-color: #c8dcc8;
+          background: #fbfdfb;
+        }
+
+        .category-info {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          min-width: 0;
+        }
+
+        .category-avatar {
+          display: grid;
+          place-items: center;
+          width: 48px;
+          height: 48px;
+          flex-shrink: 0;
+          border-radius: 12px;
+          background: #e8f1e7;
+          border: 1px solid #d8e7d6;
+          color: #315d3c;
+          font-size: 19px;
+          font-weight: 750;
+        }
+
+        .category-name {
+          margin: 0;
+          color: #1d2a20;
+          font-size: 17px;
+          line-height: 1.4;
+          font-weight: 700;
+          overflow-wrap: anywhere;
+        }
+
+        .category-description {
+          margin: 5px 0 0;
+          color: #7b877d;
+          font-size: 14px;
+          line-height: 1.5;
+        }
+
+        .category-actions {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+        }
+
+        .category-status {
+          padding: 7px 13px;
+          border: 1px solid #d5e8d6;
+          border-radius: 30px;
+          background: #f0f8ef;
+          color: #376c42;
+          font-size: 13px;
+          font-weight: 650;
+        }
+
+        .category-delete {
+          padding: 10px 16px;
+          border: 1px solid #e8c9c6;
+          border-radius: 8px;
+          background: #fff;
+          color: #b33b35;
+          font: inherit;
+          font-size: 14px;
+          font-weight: 650;
+          cursor: pointer;
+          transition: background .2s ease;
+        }
+
+        .category-delete:hover { background: #fff3f1; }
+        .category-delete:disabled { opacity: .55; cursor: not-allowed; }
+
+        .categories-empty {
+          padding: 48px 20px;
+          color: #78847a;
+          text-align: center;
+          font-size: 16px;
+          line-height: 1.6;
+        }
+
+        @media (max-width: 650px) {
+          .categories-page { padding: 22px 16px; }
+          .categories-header { align-items: flex-start; }
+          .categories-header .categories-button { width: 100%; }
+          .categories-panel { padding: 20px; }
+          .categories-form { flex-direction: column; }
+          .categories-form .categories-button { width: 100%; }
+          .categories-list-header { align-items: stretch; }
+          .categories-search { max-width: none; }
+          .category-item { align-items: flex-start; }
+          .category-actions { width: 100%; justify-content: space-between; }
+        }
+      `}</style>
+
+      <div className="categories-container">
+        <header className="categories-header">
+          <div>
+            <div className="categories-eyebrow">Store Management</div>
+            <h1 className="categories-title">Product Categories</h1>
+            <p className="categories-description">
+              View and manage categories used by your store.
+            </p>
           </div>
 
           <button
             type="button"
             onClick={() => void loadCategories()}
             disabled={loading}
-            className="rounded-lg border border-[#e4c56e]/50 bg-[#061810]/70 px-5 py-3 transition hover:bg-[#e4c56e]/10 disabled:opacity-50"
+            className="categories-button"
           >
-            {loading ? "Refreshing..." : "Refresh"}
+            {loading ? "Refreshing..." : "Refresh Categories"}
           </button>
         </header>
 
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-red-500/40 bg-red-950/80 p-4 text-sm text-red-200"
+            className="categories-alert categories-error"
           >
             {error}
           </div>
@@ -172,50 +452,49 @@ export default function AdminCategoriesPage() {
         {message && (
           <div
             role="status"
-            className="mb-6 rounded-xl border border-green-500/40 bg-green-950/80 p-4 text-sm text-green-200"
+            className="categories-alert categories-success"
           >
             {message}
           </div>
         )}
 
-        {/* Add category */}
-        <section className="rounded-2xl border border-white/10 bg-[#04150e]/90 p-5 backdrop-blur-sm sm:p-6">
-          <h2 className="mb-5 text-xl font-semibold">Add Category</h2>
+        <section className="categories-panel">
+          <h2 className="categories-panel-title">Add Category</h2>
+          <p className="categories-panel-description">
+            Create a new category for organizing your store products.
+          </p>
 
-          <form
-            onSubmit={handleAddCategory}
-            className="flex flex-col gap-3 sm:flex-row"
-          >
+          <form onSubmit={handleAddCategory} className="categories-form">
             <input
               type="text"
               value={newCategory}
               onChange={(event) => setNewCategory(event.target.value)}
               placeholder="Enter category name"
               maxLength={100}
-              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#0b2117] px-4 py-3 text-white outline-none placeholder:text-gray-400 focus:border-[#e4c56e]"
+              className="categories-input"
+              aria-label="New category name"
             />
 
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#e4c56e] px-6 py-3 font-semibold text-[#061810] transition hover:bg-[#f0d889] disabled:opacity-50"
+              className="categories-button"
             >
               {saving ? "Adding..." : "Add Category"}
             </button>
           </form>
 
-          <p className="mt-3 text-xs text-gray-300">
-            Create and manage your store categories here.
+          <p className="categories-help">
+            Category names can contain up to 100 characters.
           </p>
         </section>
 
-        {/* Category list */}
-        <section className="mt-6 rounded-2xl border border-white/10 bg-[#04150e]/90 p-5 backdrop-blur-sm sm:p-6">
-          <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="categories-panel categories-list-panel">
+          <div className="categories-list-header">
             <div>
-              <h2 className="text-xl font-semibold">All Categories</h2>
-              <p className="mt-1 text-sm text-gray-300">
-                {filtered.length} categories found
+              <h2 className="categories-panel-title">All Categories</h2>
+              <p className="categories-count">
+                {filtered.length} {filtered.length === 1 ? "category" : "categories"} found
               </p>
             </div>
 
@@ -224,52 +503,44 @@ export default function AdminCategoriesPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search categories..."
-              className="w-full rounded-lg border border-white/15 bg-[#0b2117] px-4 py-3 text-white outline-none placeholder:text-gray-400 focus:border-[#e4c56e] sm:max-w-xs"
+              aria-label="Search categories"
+              className="categories-search"
             />
           </div>
 
           {loading ? (
-            <p className="py-10 text-center text-gray-300">
-              Loading categories...
-            </p>
+            <p className="categories-empty">Loading categories...</p>
           ) : filtered.length === 0 ? (
-            <p className="py-10 text-center text-gray-300">
+            <p className="categories-empty">
               {search
                 ? "No categories match your search."
                 : "No categories found. Add your first category above."}
             </p>
           ) : (
-            <div className="space-y-3">
+            <div className="categories-list">
               {filtered.map((category) => (
-                <article
-                  key={category.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0b2117]/95 p-4 transition hover:border-[#e4c56e]/40"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#e4c56e]/15 text-lg font-bold">
+                <article key={category.id} className="category-item">
+                  <div className="category-info">
+                    <div className="category-avatar">
                       {category.name.charAt(0).toUpperCase()}
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="break-words font-medium text-white">
-                        {category.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-gray-300">
+                      <h3 className="category-name">{category.name}</h3>
+                      <p className="category-description">
                         {category.description || "Product category"}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <span className="rounded-full border border-[#e4c56e]/40 px-3 py-1 text-xs text-[#e4c56e]">
-                      Active
-                    </span>
+                  <div className="category-actions">
+                    <span className="category-status">Active</span>
 
                     <button
                       type="button"
                       onClick={() => void handleDeleteCategory(category)}
                       disabled={deletingId !== null}
-                      className="rounded-lg border border-red-500/50 px-4 py-2 text-sm text-red-300 transition hover:bg-red-500/15 disabled:opacity-50"
+                      className="category-delete"
                     >
                       {deletingId === category.id ? "Deleting..." : "Delete"}
                     </button>
@@ -279,10 +550,6 @@ export default function AdminCategoriesPage() {
             </div>
           )}
         </section>
-
-        <footer className="py-6 text-center text-xs text-gray-300">
-          Go Green Shop · Product Category Management
-        </footer>
       </div>
     </main>
   );

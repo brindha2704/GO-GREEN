@@ -99,58 +99,15 @@ export default function AdminCustomersPage() {
   return (
     <main className="customers-page">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
         * { box-sizing: border-box; }
 
         .customers-page {
           min-height: 100vh;
-          padding: 30px;
-          color: #f1f4ed;
-          font-family: 'Manrope', Arial, sans-serif;
-          background-color: #061810;
-          background-image:
-            linear-gradient(
-              110deg,
-              rgba(3,22,13,.86),
-              rgba(3,22,13,.80)
-            ),
-            url('/images/hero/Golden Coconut Palm Canopy.png');
-          background-position: center;
-          background-size: cover;
-          background-attachment: fixed;
-        }
-
-        .customers-brand {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          margin-bottom: 26px;
-        }
-
-        .customers-logo {
-          width: 55px;
-          height: 55px;
-          padding: 5px;
-          object-fit: contain;
-          border-radius: 12px;
-          background: #10462d;
-          border: 1px solid rgba(228,197,110,.28);
-          flex-shrink: 0;
-        }
-
-        .customers-brand-name {
-          color: #f4f5ee;
-          font-size: 16px;
-          font-weight: 800;
-          letter-spacing: 1px;
-        }
-
-        .customers-brand-subtitle {
-          color: #e4c56e;
-          font-size: 10px;
-          letter-spacing: 1.6px;
-          margin-top: 5px;
+          width: 100%;
+          padding: 38px clamp(22px, 4vw, 64px);
+          color: #17231b;
+          font-family: Arial, Helvetica, sans-serif;
+          background: #f7f9f6;
         }
 
         .customers-header {
@@ -159,127 +116,129 @@ export default function AdminCustomersPage() {
           align-items: flex-end;
           flex-wrap: wrap;
           gap: 20px;
-          margin-bottom: 27px;
+          margin-bottom: 30px;
         }
 
         .customers-eyebrow {
-          color: #e4c56e;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 2px;
+          color: #66836c;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1.7px;
           margin-bottom: 10px;
         }
 
         .customers-title {
           margin: 0;
-          color: #e4c56e;
-          font-size: clamp(27px,3vw,36px);
-          font-weight: 800;
-          letter-spacing: -.8px;
+          color: #17231b;
+          font-size: clamp(30px, 3vw, 40px);
+          font-weight: 750;
+          letter-spacing: -1px;
         }
 
         .customers-description {
           margin: 9px 0 0;
-          color: #bdcabe;
-          font-size: 14px;
-          line-height: 1.7;
+          color: #69766c;
+          font-size: 15px;
+          line-height: 1.6;
         }
 
         .customers-button {
           padding: 13px 19px;
-          border: 1px solid #e4c56e;
-          border-radius: 10px;
-          background: #e4c56e;
-          color: #061810;
+          border: 1px solid #244d35;
+          border-radius: 9px;
+          background: #244d35;
+          color: #fff;
           font-family: inherit;
-          font-size: 13px;
-          font-weight: 800;
+          font-size: 14px;
+          font-weight: 700;
           cursor: pointer;
         }
 
-        .customers-button:hover { filter: brightness(1.08); }
+        .customers-button:hover { background: #193d29; }
         .customers-button:disabled { opacity: .6; cursor: not-allowed; }
 
         .customers-summary {
           display: grid;
-          grid-template-columns: repeat(2,minmax(0,1fr));
-          gap: 17px;
-          margin-bottom: 23px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+          margin-bottom: 25px;
         }
 
         .customers-card {
           min-width: 0;
-          padding: 22px;
-          border: 1px solid rgba(132,173,139,.24);
-          border-radius: 16px;
-          background: rgba(4,29,18,.92);
-          backdrop-filter: blur(9px);
+          padding: 25px;
+          border: 1px solid #e2e9e1;
+          border-radius: 13px;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .customers-card-label {
-          color: #c8d5ca;
-          font-size: 13px;
+          color: #69766c;
+          font-size: 14px;
+          font-weight: 600;
         }
 
         .customers-card-value {
-          color: #f4f5ee;
-          font-size: 31px;
-          font-weight: 800;
+          color: #17231b;
+          font-size: 34px;
+          font-weight: 750;
           margin-top: 12px;
         }
 
         .customers-card-detail {
-          color: #91a597;
-          font-size: 12px;
-          line-height: 1.7;
-          margin-top: 7px;
+          color: #7b877d;
+          font-size: 13px;
+          line-height: 1.6;
+          margin-top: 8px;
         }
 
         .customers-directory {
           overflow: hidden;
-          padding: 0;
-          border: 1px solid rgba(132,173,139,.24);
-          border-radius: 16px;
-          background: rgba(4,29,18,.93);
-          backdrop-filter: blur(9px);
+          border: 1px solid #e2e9e1;
+          border-radius: 13px;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .customers-directory-header {
-          padding: 22px;
-          border-bottom: 1px solid rgba(132,173,139,.18);
+          padding: 24px 26px;
+          border-bottom: 1px solid #edf1ec;
         }
 
         .customers-section-title {
           margin: 0;
-          color: #e4c56e;
-          font-size: 17px;
-          font-weight: 800;
+          color: #17231b;
+          font-size: 20px;
+          font-weight: 750;
         }
 
         .customers-section-description {
-          color: #91a597;
-          font-size: 12px;
+          color: #7b877d;
+          font-size: 14px;
           margin: 7px 0 0;
         }
 
-        .customers-search-area {
-          padding: 17px 22px;
-        }
+        .customers-search-area { padding: 20px 26px; }
 
         .customers-search {
           width: 100%;
-          padding: 13px 15px;
-          border: 1px solid #294b37;
-          border-radius: 10px;
-          background: rgba(2,20,12,.9);
-          color: #f1f4ed;
+          max-width: 440px;
+          padding: 14px 16px;
+          border: 1px solid #dce5dc;
+          border-radius: 9px;
+          background: #fff;
+          color: #17231b;
           font-family: inherit;
-          font-size: 13px;
+          font-size: 14px;
           outline: none;
         }
 
-        .customers-search:focus { border-color: #e4c56e; }
-        .customers-search::placeholder { color: #91a597; }
+        .customers-search:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .12);
+        }
+        .customers-search::placeholder { color: #9aa49b; }
 
         .customers-table-wrap { overflow-x: auto; }
 
@@ -290,111 +249,90 @@ export default function AdminCustomersPage() {
         }
 
         .customers-table th {
-          padding: 15px 20px;
-          color: #e4c56e;
-          background: rgba(2,20,12,.5);
+          padding: 16px 22px;
+          color: #68766b;
+          background: #f7f9f6;
           text-align: left;
-          font-size: 11px;
-          font-weight: 800;
+          font-size: 12px;
+          font-weight: 750;
+          letter-spacing: .5px;
           white-space: nowrap;
-          border-bottom: 1px solid rgba(132,173,139,.25);
+          border-bottom: 1px solid #e8eee7;
         }
 
         .customers-table td {
-          padding: 17px 20px;
-          color: #e1e9e1;
-          font-size: 12px;
+          padding: 18px 22px;
+          color: #465248;
+          font-size: 14px;
           line-height: 1.6;
-          border-bottom: 1px solid rgba(132,173,139,.15);
+          border-bottom: 1px solid #edf1ec;
           vertical-align: middle;
           overflow-wrap: anywhere;
         }
 
-        .customers-table tbody tr:hover {
-          background: rgba(228,197,110,.035);
-        }
+        .customers-table tbody tr:hover { background: #f8fbf7; }
 
         .customer-name-cell {
           display: flex;
           align-items: center;
-          gap: 12px;
-          min-width: 170px;
+          gap: 13px;
+          min-width: 180px;
         }
 
         .customer-avatar {
           display: grid;
           place-items: center;
-          width: 38px;
-          height: 38px;
+          width: 42px;
+          height: 42px;
           flex-shrink: 0;
-          border-radius: 12px;
-          background: rgba(228,197,110,.12);
-          border: 1px solid rgba(228,197,110,.25);
-          color: #e4c56e;
-          font-size: 14px;
-          font-weight: 800;
+          border-radius: 50%;
+          background: #e8f1e7;
+          border: 1px solid #d8e7d6;
+          color: #315d3c;
+          font-size: 15px;
+          font-weight: 750;
           text-transform: uppercase;
         }
 
         .customer-name {
-          color: #f4f5ee;
-          font-size: 12px;
-          font-weight: 800;
+          color: #1d2a20;
+          font-size: 14px;
+          font-weight: 700;
         }
 
         .customer-id {
-          color: #91a597;
-          font-size: 10px;
+          color: #89958b;
+          font-size: 12px;
           margin-top: 3px;
         }
 
         .customers-empty {
-          padding: 44px 20px;
-          color: #aebfb1;
+          padding: 48px 20px;
+          color: #778379;
           text-align: center;
-          font-size: 13px;
+          font-size: 14px;
         }
 
         .customers-error {
-          padding: 14px;
+          padding: 15px;
           margin-bottom: 20px;
-          border-radius: 10px;
-          color: #ffc4ba;
-          background: rgba(100,27,27,.3);
-          border: 1px solid rgba(255,120,110,.35);
-          font-size: 13px;
+          border-radius: 9px;
+          color: #a52f2f;
+          background: #fff1ef;
+          border: 1px solid #f2d2cd;
+          font-size: 14px;
         }
 
         @media (max-width: 650px) {
-          .customers-page {
-            padding: 18px;
-            background-attachment: scroll;
-          }
-
+          .customers-page { padding: 22px 16px; }
           .customers-summary { grid-template-columns: 1fr; }
           .customers-header { align-items: flex-start; }
           .customers-header .customers-button { width: 100%; }
-          .customers-directory-header { padding: 17px; }
-          .customers-search-area { padding: 13px 17px; }
+          .customers-directory-header { padding: 19px; }
+          .customers-search-area { padding: 16px 19px; }
         }
       `}</style>
-
-      <div className="customers-brand">
-        <img
-          src="/images/logo.png.jpeg"
-          alt="GO-GREEN logo"
-          className="customers-logo"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-        <div>
-          <div className="customers-brand-name">GO-GREEN</div>
-          <div className="customers-brand-subtitle">ADMIN PANEL</div>
-        </div>
-      </div>
-
-      <header className="customers-header">
+<header className="customers-header">
         <div>
           <div className="customers-eyebrow">STORE MANAGEMENT</div>
           <h1 className="customers-title">Customers</h1>
@@ -432,7 +370,7 @@ export default function AdminCustomersPage() {
           <div className="customers-card-label">Customer Directory</div>
           <div
             style={{
-              color: "#e4c56e",
+              color: "#315d3c",
               fontSize: 16,
               fontWeight: 800,
               marginTop: 12,
@@ -524,17 +462,6 @@ export default function AdminCustomersPage() {
           </div>
         )}
       </section>
-
-      <footer
-        style={{
-          padding: "24px 0 5px",
-          textAlign: "center",
-          color: "#819787",
-          fontSize: 11,
-        }}
-      >
-        GO-GREEN SHOP · Customer Directory
-      </footer>
     </main>
   );
 }

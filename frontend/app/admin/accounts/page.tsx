@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 type AdminAccount = {
   id: string;
@@ -13,6 +14,7 @@ type AdminAccount = {
 };
 
 export default function AdminAccountsPage() {
+  const router = useRouter();
   const [accounts, setAccounts] = useState<AdminAccount[]>([]);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
@@ -36,7 +38,7 @@ export default function AdminAccountsPage() {
       const result = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-        window.location.href = "/admin/login";
+        router.push("/admin/login");
         return;
       }
 
@@ -50,10 +52,14 @@ export default function AdminAccountsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
-    void loadAccounts();
+    const timeoutId = window.setTimeout(() => {
+      void loadAccounts();
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, [loadAccounts]);
 
   async function createAccount(event: FormEvent<HTMLFormElement>) {
@@ -73,7 +79,7 @@ export default function AdminAccountsPage() {
       const result = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-        window.location.href = "/admin/login";
+        router.push("/admin/login");
         return;
       }
 
@@ -118,7 +124,7 @@ export default function AdminAccountsPage() {
       const result = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-        window.location.href = "/admin/login";
+        router.push("/admin/login");
         return;
       }
 
@@ -144,117 +150,133 @@ export default function AdminAccountsPage() {
   });
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#03170f] text-[#f5f0df]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('/images/hero/Golden%20Coconut%20Palm%20Canopy.png')",
-        }}
-      />
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[#03170f]/80" />
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#f7f8f8] text-[#20272b]">
+      <header className="flex min-h-[104px] flex-col justify-center gap-4 border-b border-[#dce2e4] bg-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <div>
+          <p className="text-[13px] font-medium uppercase tracking-wide text-[#8a9397]">
+            Administration / Accounts
+          </p>
+          <h1 className="mt-1 text-[32px] font-semibold leading-tight tracking-tight text-[#20272b]">
+            Admin Accounts
+          </h1>
+          <p className="mt-1 text-[15px] text-[#879095]">
+            Create and manage administrator accounts.
+          </p>
+        </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12">
-        <header className="flex flex-col justify-between gap-5 border-b border-[#e4c56e]/25 pb-7 sm:flex-row sm:items-center">
-          <div>
-            <Link
-              href="/admin/dashboard"
-              className="text-sm text-[#e4c56e] transition hover:text-[#f0d98c]"
-            >
-              ← Back to Dashboard
-            </Link>
-
-            <div className="mt-6 flex items-center gap-4">
-              <img
-                src="/images/logo.png.jpeg"
-                alt="Go-Green logo"
-                className="h-14 w-14 rounded-xl border border-[#e4c56e]/20 bg-[#061810] object-contain p-1"
-              />
-              <div>
-                <p className="text-xs font-bold tracking-[0.3em] text-[#e4c56e]">
-                  GO-GREEN ADMINISTRATION
-                </p>
-                <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-                  Admin Accounts
-                </h1>
-                <p className="mt-2 text-sm text-white/65">
-                  Create and manage administrator accounts.
-                </p>
-              </div>
-            </div>
-          </div>
-
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/admin/dashboard"
+            className="rounded-xl border border-[#dcebd8] bg-white px-5 py-3 text-[14px] font-medium text-[#527b59] transition hover:bg-[#f4faf2]"
+          >
+            ← Dashboard
+          </Link>
           <button
             type="button"
             onClick={() => void loadAccounts()}
             disabled={loading}
-            className="rounded-full bg-[#e4c56e] px-5 py-3 font-semibold text-[#172315] transition hover:bg-[#f0d98c] disabled:opacity-50"
+            className="rounded-xl bg-[#b9dcae] px-5 py-3 text-[14px] font-semibold text-[#243b29] transition hover:bg-[#a9d29c] disabled:opacity-50"
           >
             {loading ? "Refreshing..." : "Refresh Accounts"}
           </button>
-        </header>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-[1600px] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <div className="mb-8">
+          <p className="text-[14px] font-medium text-[#527b59]">
+            Store administration
+          </p>
+          <h2 className="mt-2 text-[36px] font-semibold leading-tight tracking-tight text-[#20272b]">
+            Manage administrator access
+          </h2>
+          <p className="mt-2 text-[15px] text-[#879095]">
+            Create new administrator accounts and control existing account access.
+          </p>
+        </div>
 
         {error && (
-          <p role="alert" className="mt-5 rounded-xl border border-red-400/30 bg-red-950/50 p-4 text-sm text-red-300">
+          <p
+            role="alert"
+            className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-[14px] text-red-800"
+          >
             {error}
           </p>
         )}
 
         {message && (
-          <p role="status" className="mt-5 rounded-xl border border-[#e4c56e]/25 bg-[#09291c]/90 p-4 text-sm text-[#e4c56e]">
+          <p
+            role="status"
+            className="mb-5 rounded-xl border border-[#d3e8ce] bg-[#f0f8ee] p-4 text-[14px] text-[#426b49]"
+          >
             {message}
           </p>
         )}
 
-        <section className="mt-8 grid gap-5 sm:grid-cols-3">
+        <section className="mb-7 grid gap-5 sm:grid-cols-3">
           {[
-            { title: "Total Accounts", value: accounts.length },
-            { title: "Active Accounts", value: accounts.filter((a) => a.is_active).length },
-            { title: "Disabled Accounts", value: accounts.filter((a) => !a.is_active).length },
+            { title: "Total Accounts", value: accounts.length, note: "Registered administrators" },
+            {
+              title: "Active Accounts",
+              value: accounts.filter((account) => account.is_active).length,
+              note: "Accounts with access enabled",
+            },
+            {
+              title: "Disabled Accounts",
+              value: accounts.filter((account) => !account.is_active).length,
+              note: "Accounts with access disabled",
+            },
           ].map((stat) => (
             <article
               key={stat.title}
-              className="rounded-2xl border border-[#e4c56e]/20 bg-[#08271b]/90 p-6 backdrop-blur-md"
+              className="rounded-2xl border border-[#e0e4e5] bg-white p-6 shadow-[0_1px_3px_rgba(20,35,30,0.025)]"
             >
-              <p className="text-sm text-white/60">{stat.title}</p>
-              <p className="mt-3 text-3xl font-bold text-[#e4c56e]">
+              <p className="text-[15px] text-[#899196]">{stat.title}</p>
+              <p className="mt-3 text-[34px] font-semibold leading-none tracking-tight text-[#20272b]">
                 {stat.value}
               </p>
+              <p className="mt-4 text-[13px] text-[#9aa1a4]">{stat.note}</p>
             </article>
           ))}
         </section>
 
-        <section className="mt-8 rounded-2xl border border-[#e4c56e]/20 bg-[#08271b]/95 p-5 sm:p-8">
-          <p className="text-xs font-bold tracking-[0.25em] text-[#e4c56e]">
-            NEW ADMINISTRATOR
-          </p>
-          <h2 className="mt-2 text-2xl font-bold">Create Admin Account</h2>
-          <p className="mt-2 text-sm text-white/60">
-            Use a unique username and email, and a strong password of at least 12 characters.
-          </p>
+        <section className="mb-7 rounded-2xl border border-[#e0e4e5] bg-white p-5 shadow-[0_1px_3px_rgba(20,35,30,0.025)] sm:p-8">
+          <div className="mb-6">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#64836a]">
+              New administrator
+            </p>
+            <h2 className="mt-2 text-[24px] font-semibold text-[#20272b]">
+              Create Admin Account
+            </h2>
+            <p className="mt-2 text-[14px] text-[#879095]">
+              Use a unique username with only letters, up to 5 characters, and a strong password of at least 12 characters.
+            </p>
+          </div>
 
-          <form onSubmit={createAccount} className="mt-6 grid gap-5 md:grid-cols-2">
+          <form onSubmit={createAccount} className="grid gap-5 md:grid-cols-2">
             <div>
-              <label htmlFor="username" className="mb-2 block text-sm">
+              <label htmlFor="username" className="mb-2 block text-[14px] font-medium text-[#39454a]">
                 Username
               </label>
               <input
                 id="username"
                 required
-                minLength={3}
-                maxLength={40}
-                pattern="[a-zA-Z0-9_.-]+"
+                minLength={2}
+                maxLength={10}
+                pattern="[A-Za-z]{2,10}"
                 autoComplete="off"
                 value={username}
-                onChange={(event) => setUsername(event.target.value)}
-                placeholder="e.g. store_manager"
-                className="w-full rounded-xl border border-[#e4c56e]/20 bg-[#031b12] px-4 py-3 outline-none focus:border-[#e4c56e]"
+                onChange={(event) => {
+                  const nextValue = event.target.value.replace(/[^a-zA-Z]/g, "").slice(0, 10);
+                  setUsername(nextValue);
+                }}
+                placeholder="e.g. admin"
+                className="w-full rounded-xl border border-[#dce2e4] bg-[#fafbfb] px-4 py-3.5 text-[14px] text-[#20272b] outline-none placeholder:text-[#a0a8ab] focus:border-[#a8cba2] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm">
+              <label htmlFor="email" className="mb-2 block text-[14px] font-medium text-[#39454a]">
                 Email address
               </label>
               <input
@@ -266,12 +288,12 @@ export default function AdminAccountsPage() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="admin@example.com"
-                className="w-full rounded-xl border border-[#e4c56e]/20 bg-[#031b12] px-4 py-3 outline-none focus:border-[#e4c56e]"
+                className="w-full rounded-xl border border-[#dce2e4] bg-[#fafbfb] px-4 py-3.5 text-[14px] text-[#20272b] outline-none placeholder:text-[#a0a8ab] focus:border-[#a8cba2] focus:bg-white"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label htmlFor="password" className="mb-2 block text-sm">
+              <label htmlFor="password" className="mb-2 block text-[14px] font-medium text-[#39454a]">
                 Temporary password
               </label>
               <input
@@ -284,7 +306,7 @@ export default function AdminAccountsPage() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="At least 12 characters"
-                className="w-full rounded-xl border border-[#e4c56e]/20 bg-[#031b12] px-4 py-3 outline-none focus:border-[#e4c56e]"
+                className="w-full rounded-xl border border-[#dce2e4] bg-[#fafbfb] px-4 py-3.5 text-[14px] text-[#20272b] outline-none placeholder:text-[#a0a8ab] focus:border-[#a8cba2] focus:bg-white"
               />
             </div>
 
@@ -292,7 +314,7 @@ export default function AdminAccountsPage() {
               <button
                 type="submit"
                 disabled={creating}
-                className="rounded-full bg-[#e4c56e] px-7 py-3 font-bold text-[#172315] transition hover:bg-[#f0d98c] disabled:opacity-50"
+                className="rounded-xl bg-[#b9dcae] px-7 py-3.5 text-[14px] font-semibold text-[#243b29] transition hover:bg-[#a9d29c] disabled:opacity-50"
               >
                 {creating ? "Creating Account..." : "Create Admin Account"}
               </button>
@@ -300,11 +322,16 @@ export default function AdminAccountsPage() {
           </form>
         </section>
 
-        <section className="mt-8 rounded-2xl border border-[#e4c56e]/20 bg-[#08271b]/95 p-5 sm:p-8">
+        <section className="rounded-2xl border border-[#e0e4e5] bg-white p-5 shadow-[0_1px_3px_rgba(20,35,30,0.025)] sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-2xl font-bold">Registered Administrators</h2>
-              <p className="mt-2 text-sm text-white/60">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#64836a]">
+                Access management
+              </p>
+              <h2 className="mt-2 text-[24px] font-semibold text-[#20272b]">
+                Registered Administrators
+              </h2>
+              <p className="mt-2 text-[14px] text-[#879095]">
                 {filteredAccounts.length} account(s) shown
               </p>
             </div>
@@ -315,45 +342,49 @@ export default function AdminAccountsPage() {
               placeholder="Search username or email"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="w-full rounded-xl border border-[#e4c56e]/20 bg-[#031b12] px-4 py-3 outline-none focus:border-[#e4c56e] sm:max-w-sm"
+              className="w-full rounded-xl border border-[#dce2e4] bg-[#fafbfb] px-4 py-3.5 text-[14px] text-[#20272b] outline-none placeholder:text-[#a0a8ab] focus:border-[#a8cba2] sm:max-w-sm"
             />
           </div>
 
           {loading ? (
-            <p className="py-12 text-center text-white/60">Loading accounts...</p>
+            <p className="py-12 text-center text-[14px] text-[#879095]">
+              Loading accounts...
+            </p>
           ) : filteredAccounts.length === 0 ? (
-            <p className="py-12 text-center text-white/60">
+            <p className="py-12 text-center text-[14px] text-[#879095]">
               No admin accounts found.
             </p>
           ) : (
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[650px] text-left text-sm">
+              <table className="w-full min-w-[650px] text-left text-[14px]">
                 <thead>
-                  <tr className="border-b border-[#e4c56e]/20 text-xs uppercase tracking-wider text-white/55">
-                    <th className="px-4 py-4">Administrator</th>
-                    <th className="px-4 py-4">Created</th>
-                    <th className="px-4 py-4">Status</th>
-                    <th className="px-4 py-4">Action</th>
+                  <tr className="border-b border-[#e8ecec] text-[12px] uppercase tracking-wider text-[#899196]">
+                    <th className="px-4 py-4 font-semibold">Administrator</th>
+                    <th className="px-4 py-4 font-semibold">Created</th>
+                    <th className="px-4 py-4 font-semibold">Status</th>
+                    <th className="px-4 py-4 font-semibold">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredAccounts.map((account) => (
-                    <tr key={account.id} className="border-b border-white/10 last:border-0">
+                    <tr key={account.id} className="border-b border-[#edf0f0] last:border-0">
                       <td className="px-4 py-5">
-                        <p className="font-semibold text-[#e4c56e]">
+                        <p className="font-semibold text-[#283238]">
                           {account.username}
                         </p>
-                        <p className="mt-1 text-white/60">{account.email}</p>
+                        <p className="mt-1 text-[13px] text-[#879095]">
+                          {account.email}
+                        </p>
                       </td>
-                      <td className="px-4 py-5 text-white/65">
+                      <td className="px-4 py-5 text-[#657177]">
                         {new Date(account.created_at).toLocaleDateString("en-IN")}
                       </td>
                       <td className="px-4 py-5">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs ${
+                          className={`rounded-full border px-3 py-1.5 text-[12px] font-medium ${
                             account.is_active
-                              ? "border border-emerald-400/30 bg-emerald-950/50 text-emerald-300"
-                              : "border border-red-400/30 bg-red-950/40 text-red-300"
+                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                              : "border-red-200 bg-red-50 text-red-700"
                           }`}
                         >
                           {account.is_active ? "Active" : "Disabled"}
@@ -364,7 +395,7 @@ export default function AdminAccountsPage() {
                           type="button"
                           disabled={busyId === account.id}
                           onClick={() => void toggleAccount(account)}
-                          className="rounded-full border border-[#e4c56e]/30 px-4 py-2 text-xs font-semibold text-[#e4c56e] transition hover:bg-[#e4c56e]/10 disabled:opacity-50"
+                          className="rounded-xl border border-[#dcebd8] px-4 py-2.5 text-[13px] font-semibold text-[#527b59] transition hover:bg-[#f4faf2] disabled:opacity-50"
                         >
                           {busyId === account.id
                             ? "Updating..."
@@ -381,7 +412,7 @@ export default function AdminAccountsPage() {
           )}
         </section>
 
-        <footer className="py-8 text-center text-xs tracking-wide text-white/40">
+        <footer className="py-8 text-center text-[12px] tracking-wide text-[#9aa1a4]">
           GO-GREEN · ADMIN ACCOUNT MANAGEMENT
         </footer>
       </div>

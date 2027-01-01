@@ -27,9 +27,9 @@ type Order = {
 
 type Period = "7" | "30" | "90" | "all";
 
-const GOLD = "#e4c56e";
-const BORDER = "rgba(132,173,139,.24)";
-const PANEL = "rgba(4,29,18,.92)";
+const GOLD = "#315d3c";
+const BORDER = "#e2e9e1";
+const PANEL = "#ffffff";
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("en-IN", {
@@ -266,66 +266,23 @@ export default function AdminReportsPage() {
   const panelStyle: CSSProperties = {
     background: PANEL,
     border: `1px solid ${BORDER}`,
-    borderRadius: 17,
-    padding: 24,
-    backdropFilter: "blur(9px)",
+    borderRadius: 14,
+    padding: 26,
+    boxShadow: "0 3px 12px rgba(25, 55, 34, .035)",
   };
 
   return (
     <main className="reports-page">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
         * { box-sizing: border-box; }
 
         .reports-page {
           min-height: 100vh;
-          padding: 30px;
-          color: #f1f4ed;
-          font-family: 'Manrope', Arial, sans-serif;
-          background-color: #061810;
-          background-image:
-            linear-gradient(
-              110deg,
-              rgba(3,22,13,.85),
-              rgba(3,22,13,.79)
-            ),
-            url('/images/coconut-background.jpg');
-          background-position: center;
-          background-size: cover;
-          background-attachment: fixed;
-        }
-
-        .reports-brand {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          margin-bottom: 25px;
-        }
-
-        .reports-logo {
-          width: 55px;
-          height: 55px;
-          object-fit: contain;
-          padding: 5px;
-          border-radius: 12px;
-          background: #10462d;
-          border: 1px solid rgba(228,197,110,.28);
-          flex-shrink: 0;
-        }
-
-        .reports-brand-name {
-          color: #f4f5ee;
-          font-size: 16px;
-          font-weight: 800;
-          letter-spacing: 1px;
-        }
-
-        .reports-brand-caption {
-          color: #e4c56e;
-          font-size: 10px;
-          letter-spacing: 1.6px;
-          margin-top: 5px;
+          width: 100%;
+          padding: 38px clamp(22px, 4vw, 64px);
+          color: #17231b;
+          background: #f7f9f6;
+          font-family: Arial, Helvetica, sans-serif;
         }
 
         .reports-header {
@@ -334,108 +291,118 @@ export default function AdminReportsPage() {
           align-items: flex-end;
           flex-wrap: wrap;
           gap: 22px;
-          margin-bottom: 26px;
+          margin-bottom: 30px;
+          padding-bottom: 25px;
+          border-bottom: 1px solid #e3eae2;
         }
 
         .reports-eyebrow {
-          color: #e4c56e;
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 2px;
+          color: #66836c;
+          font-size: 13px;
+          font-weight: 750;
+          letter-spacing: 1.7px;
           margin-bottom: 12px;
         }
 
         .reports-title {
           margin: 0;
-          color: #e4c56e;
-          font-size: clamp(27px, 3.2vw, 38px);
-          font-weight: 800;
+          color: #17231b;
+          font-size: clamp(32px, 3.5vw, 43px);
+          line-height: 1.2;
+          font-weight: 750;
           letter-spacing: -1px;
         }
 
         .reports-description {
           margin: 10px 0 0;
-          color: #aebfb1;
-          font-size: 14px;
+          color: #69766c;
+          font-size: 16px;
           line-height: 1.7;
         }
 
         .reports-actions {
           display: flex;
-          gap: 11px;
+          gap: 12px;
           flex-wrap: wrap;
         }
 
         .reports-button {
-          border: 1px solid rgba(228,197,110,.42);
-          border-radius: 11px;
-          padding: 13px 18px;
-          color: #e4c56e;
-          background: rgba(4,29,18,.92);
+          border: 1px solid #244d35;
+          border-radius: 9px;
+          padding: 14px 19px;
+          color: #244d35;
+          background: #fff;
           font: inherit;
-          font-size: 13px;
+          font-size: 15px;
           font-weight: 700;
           cursor: pointer;
         }
 
         .reports-button.primary {
-          background: #e4c56e;
-          color: #061810;
-          border-color: #e4c56e;
+          background: #244d35;
+          color: #fff;
+          border-color: #244d35;
         }
 
-        .reports-button:hover { filter: brightness(1.08); }
+        .reports-button:hover { filter: brightness(.96); }
         .reports-button:disabled { opacity: .6; cursor: not-allowed; }
 
         .reports-period {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          gap: 15px;
+          gap: 18px;
           flex-wrap: wrap;
-          margin-bottom: 23px;
-          padding: 18px 22px;
-          border-radius: 15px;
-          border: 1px solid ${BORDER};
-          background: rgba(4,29,18,.9);
+          margin-bottom: 25px;
+          padding: 22px 25px;
+          border-radius: 13px;
+          border: 1px solid #e2e9e1;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .reports-period-title {
-          color: #f1f4ed;
-          font-size: 14px;
-          font-weight: 700;
+          color: #1b2a20;
+          font-size: 17px;
+          font-weight: 750;
         }
 
         .reports-period-description {
-          color: #91a597;
-          font-size: 12px;
-          margin-top: 6px;
+          color: #78847a;
+          font-size: 14px;
+          margin-top: 7px;
         }
 
         .reports-select {
-          padding: 12px 15px;
-          border: 1px solid #294b37;
-          border-radius: 10px;
-          background: #061810;
-          color: #f1f4ed;
+          padding: 13px 16px;
+          border: 1px solid #dce5dc;
+          border-radius: 9px;
+          background: #fff;
+          color: #17231b;
           font: inherit;
-          font-size: 13px;
+          font-size: 15px;
+          outline: none;
+        }
+
+        .reports-select:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .12);
         }
 
         .report-metrics {
           display: grid;
-          grid-template-columns: repeat(4,minmax(0,1fr));
-          gap: 17px;
-          margin-bottom: 23px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+          margin-bottom: 25px;
         }
 
         .report-metric {
           min-width: 0;
-          padding: 21px;
-          border: 1px solid ${BORDER};
-          border-radius: 17px;
-          background: rgba(4,29,18,.92);
-          backdrop-filter: blur(9px);
+          padding: 25px;
+          border: 1px solid #e2e9e1;
+          border-radius: 13px;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .report-metric-top {
@@ -443,70 +410,73 @@ export default function AdminReportsPage() {
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          color: #c4d0c5;
-          font-size: 13px;
+          color: #69766c;
+          font-size: 15px;
+          font-weight: 600;
         }
 
         .report-metric-icon {
           display: grid;
           place-items: center;
-          width: 44px;
-          height: 44px;
-          border-radius: 13px;
-          color: #e4c56e;
-          background: rgba(228,197,110,.09);
-          font-size: 21px;
+          width: 46px;
+          height: 46px;
+          border-radius: 12px;
+          color: #315d3c;
+          background: #e8f1e7;
+          font-size: 22px;
         }
 
         .report-metric-value {
-          color: #f4f5ee;
-          font-size: clamp(24px,2.4vw,32px);
-          font-weight: 800;
+          color: #17231b;
+          font-size: clamp(27px, 2.5vw, 36px);
+          font-weight: 750;
           margin-top: 22px;
-          letter-spacing: -1px;
+          letter-spacing: -.8px;
           overflow-wrap: anywhere;
         }
 
         .report-metric-description {
           margin: 10px 0 0;
-          color: #91a597;
-          font-size: 11px;
+          color: #78847a;
+          font-size: 13px;
           line-height: 1.7;
         }
 
         .reports-content-grid {
           display: grid;
-          grid-template-columns: minmax(0,1.55fr) minmax(300px,1fr);
+          grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
           gap: 20px;
-          margin-bottom: 22px;
+          margin-bottom: 24px;
         }
 
         .reports-panel-title {
-          color: #e4c56e;
-          font-size: 17px;
-          font-weight: 800;
-          margin: 0 0 8px;
+          color: #1b2a20;
+          font-size: 21px;
+          line-height: 1.35;
+          font-weight: 750;
+          margin: 0 0 9px;
         }
 
         .reports-panel-description {
-          color: #91a597;
-          font-size: 12px;
-          margin: 0 0 23px;
+          color: #78847a;
+          font-size: 14px;
+          line-height: 1.5;
+          margin: 0 0 24px;
         }
 
         .reports-chart {
           display: flex;
           align-items: flex-end;
           gap: 12px;
-          height: 230px;
+          height: 250px;
           padding: 18px 4px 0;
-          border-bottom: 1px solid rgba(132,173,139,.24);
+          border-bottom: 1px solid #e5ece4;
           overflow-x: auto;
         }
 
         .reports-bar-column {
           flex: 1;
-          min-width: 35px;
+          min-width: 38px;
           height: 100%;
           display: flex;
           flex-direction: column;
@@ -516,123 +486,120 @@ export default function AdminReportsPage() {
         }
 
         .reports-bar {
-          width: min(42px,75%);
+          width: min(44px, 75%);
           min-height: 4px;
           border-radius: 7px 7px 0 0;
-          background: linear-gradient(180deg,#e4c56e,#8e7836);
-          box-shadow: 0 0 15px rgba(228,197,110,.08);
+          background: linear-gradient(180deg, #7eaa82, #315d3c);
         }
 
         .reports-bar-label {
-          color: #aebfb1;
-          font-size: 10px;
+          color: #69766c;
+          font-size: 12px;
           white-space: nowrap;
-          padding-bottom: 8px;
+          padding-bottom: 9px;
         }
 
         .reports-bar-value {
-          color: #e4c56e;
-          font-size: 10px;
+          color: #315d3c;
+          font-size: 12px;
+          font-weight: 650;
           overflow-wrap: anywhere;
           text-align: center;
         }
 
-        .reports-status-row {
-          margin: 19px 0;
-        }
+        .reports-status-row { margin: 21px 0; }
 
         .reports-status-label {
           display: flex;
           justify-content: space-between;
           gap: 12px;
-          color: #d3ddd4;
-          font-size: 12px;
-          margin-bottom: 9px;
+          color: #465248;
+          font-size: 14px;
+          margin-bottom: 10px;
         }
 
         .reports-progress {
-          height: 8px;
+          height: 9px;
           overflow: hidden;
           border-radius: 20px;
-          background: rgba(132,173,139,.15);
+          background: #edf2ec;
         }
 
         .reports-progress-fill {
           height: 100%;
           border-radius: 20px;
-          background: #e4c56e;
+          background: #6c9874;
         }
 
         .reports-table {
           width: 100%;
           border-collapse: collapse;
-          min-width: 500px;
+          min-width: 520px;
         }
 
         .reports-table th {
-          color: #e4c56e;
+          color: #68766b;
+          background: #f7f9f6;
           text-align: left;
-          font-size: 12px;
-          padding: 14px 12px;
-          border-bottom: 1px solid ${BORDER};
+          font-size: 13px;
+          font-weight: 750;
+          padding: 16px 14px;
+          border-bottom: 1px solid #e8eee7;
         }
 
         .reports-table td {
-          color: #e6eee7;
-          font-size: 13px;
-          padding: 15px 12px;
-          border-bottom: 1px solid rgba(132,173,139,.15);
+          color: #465248;
+          font-size: 15px;
+          padding: 17px 14px;
+          line-height: 1.5;
+          border-bottom: 1px solid #edf1ec;
         }
 
+        .reports-table tbody tr:hover { background: #f8fbf7; }
         .reports-table-wrap { overflow-x: auto; }
 
         .reports-alert {
           margin-bottom: 20px;
-          padding: 14px;
-          border: 1px solid rgba(255,120,110,.35);
+          padding: 16px 18px;
+          border: 1px solid #f2d2cd;
           border-radius: 10px;
-          color: #ffc4ba;
-          background: rgba(100,27,27,.3);
-          font-size: 13px;
+          color: #a52f2f;
+          background: #fff1ef;
+          font-size: 15px;
+          line-height: 1.6;
+        }
+
+        .reports-panel {
+          min-width: 0;
+          background: #fff;
+          border: 1px solid #e2e9e1;
+          border-radius: 14px;
+          padding: 26px;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         @media (max-width: 1050px) {
-          .report-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+          .report-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .reports-content-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 600px) {
-          .reports-page { padding: 18px; background-attachment: scroll; }
+          .reports-page { padding: 22px 16px; }
           .reports-header { align-items: flex-start; }
           .reports-actions { width: 100%; }
           .reports-actions button { flex: 1; }
           .reports-period { align-items: flex-start; flex-direction: column; }
           .reports-select { width: 100%; }
-          .report-metrics { gap: 11px; }
-          .report-metric { padding: 15px; }
+          .report-metrics { gap: 12px; }
+          .report-metric { padding: 18px; }
+          .reports-panel { padding: 19px; }
         }
 
         @media (max-width: 390px) {
           .report-metrics { grid-template-columns: 1fr; }
         }
       `}</style>
-
-      <div className="reports-brand">
-        <img
-          className="reports-logo"
-          src="/images/logo.png.jpeg"
-          alt="GO-GREEN logo"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-        <div>
-          <div className="reports-brand-name">GO-GREEN</div>
-          <div className="reports-brand-caption">ADMIN PANEL</div>
-        </div>
-      </div>
-
-      <header className="reports-header">
+<header className="reports-header">
         <div>
           <div className="reports-eyebrow">STORE PERFORMANCE</div>
           <h1 className="reports-title">Reports &amp; Analytics</h1>
@@ -676,7 +643,7 @@ export default function AdminReportsPage() {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 13 }}>
-          <label htmlFor="report-period" style={{ color: "#aebfb1", fontSize: 12 }}>
+          <label htmlFor="report-period" style={{ color: "#69766c", fontSize: 12 }}>
             Report period
           </label>
           <select
@@ -738,7 +705,7 @@ export default function AdminReportsPage() {
               </p>
 
               {metrics.salesByDate.length === 0 ? (
-                <p style={{ color: "#91a597", fontSize: 13 }}>
+                <p style={{ color: "#78847a", fontSize: 13 }}>
                   No sales data is available for this period.
                 </p>
               ) : (
@@ -769,7 +736,7 @@ export default function AdminReportsPage() {
               </p>
 
               {Object.entries(metrics.statusCounts).length === 0 ? (
-                <p style={{ color: "#91a597", fontSize: 13 }}>
+                <p style={{ color: "#78847a", fontSize: 13 }}>
                   No orders found for this period.
                 </p>
               ) : (
@@ -808,7 +775,7 @@ export default function AdminReportsPage() {
             </p>
 
             {metrics.topProducts.length === 0 ? (
-              <p style={{ color: "#91a597", fontSize: 13 }}>
+              <p style={{ color: "#78847a", fontSize: 13 }}>
                 No product sales are available for this period.
               </p>
             ) : (
@@ -874,17 +841,6 @@ export default function AdminReportsPage() {
           </section>
         </>
       )}
-
-      <footer
-        style={{
-          textAlign: "center",
-          color: "#819787",
-          fontSize: 11,
-          padding: "24px 0 5px",
-        }}
-      >
-        GO-GREEN SHOP · Reports &amp; Analytics
-      </footer>
     </main>
   );
 }

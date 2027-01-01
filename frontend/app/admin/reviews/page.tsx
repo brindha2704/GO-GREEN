@@ -30,8 +30,8 @@ type Enquiry = {
 
 type Tab = "reviews" | "enquiries";
 
-const GOLD = "#e4c56e";
-const BORDER = "rgba(132,173,139,.25)";
+const GOLD = "#315d3c";
+const BORDER = "#e3e9e2";
 
 const formatDate = (value?: string) => {
   if (!value) return "—";
@@ -503,24 +503,151 @@ export default function AdminReviewsPage() {
             height: 49px;
           }
         }
+
+        .reviews-page {
+          min-height: 100vh;
+          width: 100%;
+          padding: 38px clamp(18px, 4vw, 56px);
+          color: #17231b;
+          font-family: 'Manrope', Arial, sans-serif;
+          background: #f7f9f6;
+          background-image: none;
+        }
+        .reviews-header {
+          align-items: center;
+          margin-bottom: 30px;
+        }
+        .reviews-eyebrow {
+          color: #52745a;
+          font-size: 13px;
+          letter-spacing: 1.2px;
+          margin-bottom: 10px;
+        }
+        .reviews-title {
+          color: #17231b;
+          font-size: clamp(32px, 3.4vw, 42px);
+          letter-spacing: -1.2px;
+        }
+        .reviews-subtitle { color: #68766c; font-size: 16px; }
+        .reviews-button {
+          border: 1px solid #244d35;
+          background: #244d35;
+          color: #fff;
+          border-radius: 10px;
+          padding: 14px 22px;
+          font-size: 15px;
+        }
+        .reviews-button:hover { background: #315d3c; }
+        .reviews-stats { gap: 20px; margin-bottom: 26px; }
+        .review-stat, .reviews-panel {
+          background: #fff;
+          border: 1px solid #e3e9e2;
+          border-radius: 16px;
+          box-shadow: 0 5px 18px rgba(24, 48, 30, .045);
+          backdrop-filter: none;
+        }
+        .review-stat { padding: 24px; }
+        .review-stat-top {
+          color: #68766c;
+          font-size: 15px;
+          font-weight: 600;
+        }
+        .review-stat-icon {
+          width: 44px;
+          height: 44px;
+          color: #315d3c;
+          background: #eef5ed;
+          border: 1px solid #dce9dc;
+          font-size: 21px;
+        }
+        .review-stat-value {
+          color: #244d35;
+          font-size: 35px;
+          margin-top: 15px;
+        }
+        .review-stat-detail {
+          color: #7a877d;
+          font-size: 13px;
+          margin-top: 8px;
+        }
+        .reviews-panel { padding: clamp(18px, 2.5vw, 28px); }
+        .reviews-tabs { gap: 12px; margin-bottom: 22px; }
+        .reviews-tab {
+          padding: 13px 19px;
+          border-radius: 10px;
+          border: 1px solid #dce5dc;
+          color: #425047;
+          background: #fbfcfa;
+          font-size: 15px;
+          font-weight: 700;
+        }
+        .reviews-tab.active {
+          background: #244d35;
+          color: #fff;
+          border-color: #244d35;
+        }
+        .reviews-search {
+          padding: 15px 16px;
+          margin-bottom: 22px;
+          background: #fbfcfa;
+          color: #17231b;
+          border: 1px solid #dce5dc;
+          border-radius: 10px;
+          font-size: 15px;
+          outline: none;
+        }
+        .reviews-search:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .13);
+        }
+        .reviews-search::placeholder { color: #8a968c; }
+        .reviews-table { min-width: 760px; }
+        .reviews-table th {
+          padding: 17px 14px;
+          color: #315d3c;
+          background: #f5f8f4;
+          font-size: 14px;
+          border-bottom: 1px solid #e1e9df;
+        }
+        .reviews-table td {
+          padding: 17px 14px;
+          color: #344239;
+          font-size: 14px;
+          border-bottom: 1px solid #edf1ec;
+        }
+        .reviews-table tbody tr:hover { background: #f8faf7; }
+        .reviews-status {
+          padding: 6px 11px;
+          border-radius: 20px;
+          color: #315d3c;
+          background: #eef5ed;
+          border: 1px solid #dce9dc;
+          font-size: 12px;
+          font-weight: 700;
+        }
+        .reviews-empty {
+          padding: 48px 15px;
+          color: #748177;
+          font-size: 15px;
+        }
+        .reviews-empty-icon { color: #52745a; font-size: 30px; }
+        .reviews-error {
+          color: #a33d35;
+          background: #fff4f2;
+          border: 1px solid #f0d5d1;
+          font-size: 14px;
+        }
+        @media (max-width: 600px) {
+          .reviews-page { padding: 22px 15px; }
+          .reviews-panel { padding: 15px; }
+          .review-stat { padding: 19px; }
+          .reviews-header .reviews-button { width: 100%; }
+        }
+
       `}</style>
 
       <header className="reviews-header">
         <div className="reviews-heading-block">
-          <div className="reviews-brand" style={{ marginBottom: 25 }}>
-            <img
-              src="/images/logo.png.jpeg"
-              alt="GO-GREEN logo"
-              className="reviews-logo"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
-            <div>
-              <div className="reviews-brand-name">GO-GREEN</div>
-              <div className="reviews-brand-subtitle">ADMIN PANEL</div>
-            </div>
-          </div>
 
           <div className="reviews-eyebrow">
             Administration / Customer Feedback
@@ -745,17 +872,6 @@ export default function AdminReviewsPage() {
           {currentCount} {activeTab} displayed
         </div>
       </section>
-
-      <footer
-        style={{
-          textAlign: "center",
-          color: "#819787",
-          fontSize: 11,
-          padding: "24px 0 4px",
-        }}
-      >
-        GO-GREEN SHOP · Customer Feedback
-      </footer>
     </main>
   );
 }

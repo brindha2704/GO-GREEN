@@ -224,315 +224,267 @@ export default function AdminInventoryPage() {
   return (
     <main className="inventory-page">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
         * { box-sizing: border-box; }
 
         .inventory-page {
           min-height: 100vh;
-          padding: 30px;
-          color: #f1f4ed;
-          font-family: 'Manrope', Arial, sans-serif;
-          background-color: #061810;
-          background-image:
-            linear-gradient(
-              110deg,
-              rgba(3,22,13,.86),
-              rgba(3,22,13,.80)
-            ),
-            url('/images/hero/Golden Coconut Palm Canopy.png');
-          background-position: center;
-          background-size: cover;
-          background-attachment: fixed;
-        }
-
-        .inventory-brand {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          margin-bottom: 25px;
-        }
-
-        .inventory-logo {
-          width: 55px;
-          height: 55px;
-          padding: 5px;
-          object-fit: contain;
-          border-radius: 12px;
-          background: #10462d;
-          border: 1px solid rgba(228,197,110,.28);
-          flex-shrink: 0;
-        }
-
-        .inventory-brand-name {
-          color: #f4f5ee;
-          font-size: 16px;
-          font-weight: 800;
-          letter-spacing: 1px;
-        }
-
-        .inventory-brand-subtitle {
-          color: #e4c56e;
-          font-size: 10px;
-          letter-spacing: 1.6px;
-          margin-top: 5px;
+          width: 100%;
+          padding: 38px clamp(22px, 4vw, 64px);
+          color: #17231b;
+          background: #f7f9f6;
+          font-family: Arial, Helvetica, sans-serif;
         }
 
         .inventory-header {
           display: flex;
           justify-content: space-between;
-          align-items: flex-start;
+          align-items: flex-end;
           flex-wrap: wrap;
           gap: 20px;
-          margin-bottom: 26px;
+          margin-bottom: 30px;
+          padding-bottom: 25px;
+          border-bottom: 1px solid #e3eae2;
         }
 
         .inventory-title {
           margin: 0;
-          color: #e4c56e;
-          font-size: clamp(27px,3vw,35px);
-          font-weight: 800;
-          letter-spacing: -.8px;
+          color: #17231b;
+          font-size: clamp(32px, 3.5vw, 42px);
+          line-height: 1.2;
+          font-weight: 750;
+          letter-spacing: -1px;
         }
 
         .inventory-description {
-          margin: 9px 0 0;
-          color: #bdcabe;
-          font-size: 14px;
-          line-height: 1.7;
+          margin: 10px 0 0;
+          color: #69766c;
+          font-size: 16px;
+          line-height: 1.6;
         }
 
         .inventory-button {
-          padding: 12px 18px;
-          border: 1px solid #e4c56e;
-          border-radius: 10px;
-          background: #e4c56e;
-          color: #061810;
+          padding: 14px 22px;
+          border: 1px solid #244d35;
+          border-radius: 9px;
+          background: #244d35;
+          color: #fff;
           font-family: inherit;
-          font-size: 13px;
-          font-weight: 800;
+          font-size: 15px;
+          font-weight: 700;
           cursor: pointer;
+          transition: background .2s ease;
         }
 
-        .inventory-button:hover { filter: brightness(1.08); }
+        .inventory-button:hover { background: #193d29; }
         .inventory-button:disabled { opacity: .6; cursor: not-allowed; }
 
         .inventory-stats {
           display: grid;
-          grid-template-columns: repeat(4,minmax(0,1fr));
-          gap: 17px;
-          margin-bottom: 23px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+          margin-bottom: 25px;
         }
 
         .inventory-stat {
           min-width: 0;
-          padding: 21px;
-          border: 1px solid rgba(132,173,139,.24);
-          border-radius: 15px;
-          background: rgba(4,29,18,.92);
-          backdrop-filter: blur(9px);
+          padding: 25px;
+          border: 1px solid #e2e9e1;
+          border-radius: 13px;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .inventory-stat-label {
-          color: #c8d5ca;
-          font-size: 13px;
+          color: #69766c;
+          font-size: 15px;
+          font-weight: 600;
+          line-height: 1.5;
         }
 
         .inventory-stat-value {
-          color: #f4f5ee;
-          font-size: 29px;
-          font-weight: 800;
-          margin-top: 13px;
+          color: #17231b;
+          font-size: 35px;
+          font-weight: 750;
+          margin-top: 12px;
         }
 
         .inventory-panel {
-          padding: 22px;
-          border: 1px solid rgba(132,173,139,.24);
-          border-radius: 16px;
-          background: rgba(4,29,18,.93);
-          backdrop-filter: blur(9px);
+          padding: 26px;
+          border: 1px solid #e2e9e1;
+          border-radius: 14px;
+          background: #fff;
+          box-shadow: 0 3px 12px rgba(25, 55, 34, .035);
         }
 
         .inventory-search {
           width: 100%;
-          padding: 13px 15px;
-          margin-bottom: 22px;
-          border: 1px solid #294b37;
-          border-radius: 10px;
-          background: rgba(2,20,12,.9);
-          color: #f1f4ed;
+          max-width: 460px;
+          padding: 15px 17px;
+          margin-bottom: 24px;
+          border: 1px solid #dce5dc;
+          border-radius: 9px;
+          background: #fff;
+          color: #17231b;
           font-family: inherit;
-          font-size: 13px;
+          font-size: 15px;
           outline: none;
         }
 
         .inventory-search:focus,
-        .inventory-stock-input:focus { border-color: #e4c56e; }
+        .inventory-stock-input:focus {
+          border-color: #6c9874;
+          box-shadow: 0 0 0 3px rgba(108, 152, 116, .12);
+        }
 
-        .inventory-search::placeholder { color: #91a597; }
-
+        .inventory-search::placeholder { color: #9aa49b; }
         .inventory-table-wrap { overflow-x: auto; }
 
         .inventory-table {
           width: 100%;
-          min-width: 850px;
+          min-width: 900px;
           border-collapse: collapse;
         }
 
         .inventory-table th {
-          padding: 15px 13px;
+          padding: 17px 15px;
           text-align: left;
-          color: #e4c56e;
-          font-size: 12px;
-          font-weight: 800;
+          color: #68766b;
+          background: #f7f9f6;
+          font-size: 13px;
+          font-weight: 750;
+          letter-spacing: .4px;
           white-space: nowrap;
-          border-bottom: 1px solid rgba(132,173,139,.3);
+          border-bottom: 1px solid #e8eee7;
         }
 
         .inventory-table td {
-          padding: 14px 13px;
-          color: #e8eee8;
-          font-size: 13px;
-          border-bottom: 1px solid rgba(132,173,139,.16);
+          padding: 18px 15px;
+          color: #465248;
+          font-size: 15px;
+          line-height: 1.5;
+          border-bottom: 1px solid #edf1ec;
           vertical-align: middle;
         }
 
-        .inventory-table tbody tr:hover {
-          background: rgba(228,197,110,.035);
-        }
+        .inventory-table tbody tr:hover { background: #f8fbf7; }
 
         .inventory-product {
           display: flex;
           align-items: center;
-          gap: 12px;
-          min-width: 200px;
+          gap: 14px;
+          min-width: 220px;
         }
 
         .inventory-product-image {
-          width: 52px;
-          height: 48px;
+          width: 58px;
+          height: 56px;
           object-fit: contain;
           border-radius: 10px;
-          background: #fff;
-          padding: 3px;
+          background: #f4f7f3;
+          border: 1px solid #edf1ec;
+          padding: 4px;
           flex-shrink: 0;
         }
 
         .inventory-product-name {
-          color: #f4f5ee;
-          font-size: 13px;
+          color: #1d2a20;
+          font-size: 15px;
           font-weight: 700;
         }
 
         .inventory-product-id {
           margin-top: 5px;
-          color: #91a597;
-          font-size: 11px;
+          color: #89958b;
+          font-size: 13px;
         }
 
         .inventory-stock-input {
-          width: 90px;
-          padding: 11px;
-          border: 1px solid #294b37;
-          border-radius: 9px;
-          background: #03180f;
-          color: #f1f4ed;
+          width: 100px;
+          padding: 12px;
+          border: 1px solid #dce5dc;
+          border-radius: 8px;
+          background: #fff;
+          color: #17231b;
           font-family: inherit;
-          font-size: 13px;
+          font-size: 15px;
           outline: none;
         }
 
         .inventory-stock-status {
-          font-size: 12px;
+          font-size: 14px;
           font-weight: 700;
           white-space: nowrap;
         }
 
-        .inventory-stock-status.in { color: #a8e9bd; }
-        .inventory-stock-status.low { color: #e4c56e; }
-        .inventory-stock-status.out { color: #ff9d91; }
+        .inventory-stock-status.in { color: #347447; }
+        .inventory-stock-status.low { color: #a56a12; }
+        .inventory-stock-status.out { color: #b33b35; }
 
         .inventory-row-button {
-          padding: 10px 14px;
-          border: 1px solid #e4c56e;
-          border-radius: 9px;
-          background: #e4c56e;
-          color: #061810;
+          padding: 11px 16px;
+          border: 1px solid #244d35;
+          border-radius: 8px;
+          background: #244d35;
+          color: #fff;
           font-family: inherit;
-          font-size: 12px;
-          font-weight: 800;
+          font-size: 14px;
+          font-weight: 700;
           cursor: pointer;
           white-space: nowrap;
         }
 
+        .inventory-row-button:hover { background: #193d29; }
         .inventory-row-button:disabled {
           opacity: .6;
           cursor: not-allowed;
         }
 
         .inventory-message {
-          padding: 13px 15px;
-          margin-bottom: 18px;
+          padding: 15px 17px;
+          margin-bottom: 20px;
           border-radius: 10px;
-          font-size: 13px;
+          font-size: 15px;
           line-height: 1.6;
         }
 
         .inventory-error {
-          color: #ffc4ba;
-          background: rgba(100,27,27,.3);
-          border: 1px solid rgba(255,120,110,.35);
+          color: #a52f2f;
+          background: #fff1ef;
+          border: 1px solid #f2d2cd;
         }
 
         .inventory-success {
-          color: #c5f2d0;
-          background: rgba(27,100,54,.22);
-          border: 1px solid rgba(120,220,145,.3);
+          color: #285d37;
+          background: #edf7ed;
+          border: 1px solid #d1e8d2;
         }
 
         .inventory-empty {
-          padding: 40px 15px;
+          padding: 48px 18px;
           text-align: center;
-          color: #aebfb1;
-          font-size: 13px;
+          color: #78847a;
+          font-size: 16px;
         }
 
-        @media (max-width: 1000px) {
-          .inventory-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        @media (max-width: 1050px) {
+          .inventory-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 600px) {
-          .inventory-page {
-            padding: 17px;
-            background-attachment: scroll;
-          }
-
+          .inventory-page { padding: 22px 16px; }
           .inventory-header { align-items: flex-start; }
           .inventory-header .inventory-button { width: 100%; }
-          .inventory-panel { padding: 13px; }
+          .inventory-panel { padding: 17px; }
+          .inventory-stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+          .inventory-stat { padding: 18px; }
+          .inventory-stat-value { font-size: 29px; }
         }
 
         @media (max-width: 390px) {
           .inventory-stats { grid-template-columns: 1fr; }
         }
       `}</style>
-
-      <div className="inventory-brand">
-        <img
-          src="/images/logo.png.jpeg"
-          alt="GO-GREEN logo"
-          className="inventory-logo"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
-        />
-        <div>
-          <div className="inventory-brand-name">GO-GREEN</div>
-          <div className="inventory-brand-subtitle">ADMIN PANEL</div>
-        </div>
-      </div>
-
-      <header className="inventory-header">
+<header className="inventory-header">
         <div>
           <h1 className="inventory-title">Inventory Management</h1>
           <p className="inventory-description">
@@ -706,17 +658,6 @@ export default function AdminInventoryPage() {
           </div>
         )}
       </section>
-
-      <footer
-        style={{
-          padding: "24px 0 5px",
-          textAlign: "center",
-          color: "#819787",
-          fontSize: 11,
-        }}
-      >
-        GO-GREEN SHOP · Inventory Management
-      </footer>
     </main>
   );
 }

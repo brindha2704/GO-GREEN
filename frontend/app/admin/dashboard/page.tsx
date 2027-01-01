@@ -22,12 +22,12 @@ type ChartPoint = {
   y: number;
 };
 
-const CARD = "rgba(6, 24, 16, 0.90)";
+const CARD = "rgba(255, 255, 255, 0.96)";
 
 function Icon({ name }: { name: string }) {
   const props = {
-    width: 20,
-    height: 20,
+    width: 22,
+    height: 22,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -113,7 +113,7 @@ function statusClass(status: string) {
   if (value.includes("ship") || value.includes("process")) {
     return "border-blue-400/30 bg-blue-400/10 text-blue-300";
   }
-  return "border-[#e4c56e]/30 bg-[#e4c56e]/10 text-[#e4c56e]";
+  return "border-[#a9cda0]/30 bg-[#e4f0e1] text-[#426b49]";
 }
 
 function StatCard({
@@ -132,19 +132,19 @@ function StatCard({
       className="rounded-2xl border p-5 transition hover:-translate-y-1"
       style={{
         background: CARD,
-        borderColor: "rgba(228,197,110,0.2)",
+        borderColor: "rgba(32,39,43,0.12)",
       }}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm text-white/60">{title}</p>
-          <p className="mt-3 text-2xl font-bold sm:text-3xl">{value}</p>
+          <p className="text-base text-[#30383c]/65">{title}</p>
+          <p className="mt-3 text-3xl font-bold sm:text-4xl">{value}</p>
         </div>
-        <div className="rounded-xl border border-[#e4c56e]/20 bg-[#e4c56e]/10 p-3 text-[#e4c56e]">
+        <div className="rounded-xl border border-[#d5dcdf] bg-[#e4f0e1] p-3 text-[#426b49]">
           <Icon name={icon} />
         </div>
       </div>
-      <p className="mt-4 text-xs text-white/45">{detail}</p>
+      <p className="mt-4 text-sm text-[#30383c]/55">{detail}</p>
     </article>
   );
 }
@@ -331,24 +331,24 @@ export default function AdminDashboardPage() {
 ];
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#03170f] text-[#f5f0df]">
+    <main className="relative min-h-screen overflow-hidden bg-[#f5f7f8] text-[#20272b]">
       {/* Original Go-Green background image */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center"
         style={{
           backgroundImage:
-            "url('/images/hero/Golden%20Coconut%20Palm%20Canopy.png')",
+            "none",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[#03170f]/75"
+        className="pointer-events-none fixed inset-0 z-0 bg-[#ffffff]"
       />
 
       <div className="relative z-10 flex min-h-screen">
         {/* Sidebar */}
-        <aside className="hidden w-[250px] shrink-0 flex-col border-r border-[#e4c56e]/20 bg-[#03170f]/90 p-5 backdrop-blur-xl lg:flex">
+        <aside className="hidden w-[250px] shrink-0 flex-col border-r border-[#d5dcdf] bg-[#ffffff] p-5 backdrop-blur-xl lg:flex">
           <Link href="/admin/dashboard" className="flex items-center gap-3 py-3">
             <img
               src="/images/logo.png.jpeg"
@@ -356,14 +356,14 @@ export default function AdminDashboardPage() {
               className="h-12 w-12 rounded-lg object-contain"
             />
             <div>
-              <p className="text-lg font-bold tracking-wide">GO-GREEN</p>
-              <p className="text-xs tracking-widest text-[#e4c56e]">
+              <p className="text-xl font-bold tracking-wide">GO-GREEN</p>
+              <p className="text-sm tracking-widest text-[#426b49]">
                 ADMIN PANEL
               </p>
             </div>
           </Link>
 
-          <p className="mb-3 mt-10 px-3 text-[10px] font-bold tracking-[0.25em] text-white/40">
+          <p className="mb-3 mt-10 px-3 text-xs font-bold tracking-[0.25em] text-[#30383c]/50">
             MAIN MENU
           </p>
 
@@ -375,30 +375,30 @@ export default function AdminDashboardPage() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-sm transition ${
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-base transition ${
                     active
-                      ? "border-[#e4c56e]/35 bg-[#e4c56e]/10 text-[#e4c56e]"
-                      : "border-transparent text-white/65 hover:border-white/10 hover:bg-white/5 hover:text-white"
+                      ? "border-[#a9cda0]/35 bg-[#e4f0e1] text-[#426b49]"
+                      : "border-transparent text-[#30383c]/65 hover:border-[#dce2e5] hover:bg-gray-100 hover:text-[#20272b]"
                   }`}
                 >
                   <Icon name={item.icon} />
                   {item.label}
                   {active && (
-                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#e4c56e]" />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#b9dcae]" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-auto rounded-2xl border border-[#e4c56e]/20 bg-[#e4c56e]/5 p-4">
+          <div className="mt-auto rounded-2xl border border-[#d5dcdf] bg-[#e4f0e1] p-4">
             <p className="font-semibold">Go-Green Shop</p>
-            <p className="mt-2 text-xs leading-5 text-white/50">
+            <p className="mt-2 text-sm leading-5 text-[#30383c]/60">
               Manage your products and store activity.
             </p>
             <Link
               href="/shop"
-              className="mt-4 flex items-center justify-between text-sm text-[#e4c56e] hover:text-white"
+              className="mt-4 flex items-center justify-between text-base text-[#426b49] hover:text-[#20272b]"
             >
               Visit storefront <Icon name="arrow" />
             </Link>
@@ -406,7 +406,7 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={logout}
-            className="mt-4 flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/60 hover:bg-red-400/10 hover:text-red-300"
+            className="mt-4 flex items-center gap-3 rounded-xl px-3 py-3 text-base text-[#30383c]/65 hover:bg-red-400/10 hover:text-red-300"
           >
             <Icon name="logout" /> Logout
           </button>
@@ -414,7 +414,7 @@ export default function AdminDashboardPage() {
 
         {/* Dashboard content */}
         <section className="min-w-0 flex-1">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4c56e]/20 bg-[#03170f]/75 px-5 py-5 backdrop-blur-xl sm:px-8">
+          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#d5dcdf] bg-white px-5 py-5 backdrop-blur-xl sm:px-8">
             <div className="flex items-center gap-3 lg:hidden">
               <img
                 src="/images/logo.png.jpeg"
@@ -423,13 +423,13 @@ export default function AdminDashboardPage() {
               />
               <div>
                 <p className="font-bold">GO-GREEN</p>
-                <p className="text-xs text-[#e4c56e]">Admin Dashboard</p>
+                <p className="text-sm text-[#426b49]">Admin Dashboard</p>
               </div>
             </div>
 
             <div className="hidden sm:block">
-              <p className="text-xs text-white/45">ADMINISTRATION / OVERVIEW</p>
-              <h1 className="mt-1 text-2xl font-semibold">Dashboard</h1>
+              <p className="text-sm text-[#30383c]/55">ADMINISTRATION / OVERVIEW</p>
+              <h1 className="mt-1 text-3xl font-semibold">Dashboard</h1>
             </div>
 
             <div className="flex items-center gap-3">
@@ -438,12 +438,12 @@ export default function AdminDashboardPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search orders..."
-                className="w-36 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm outline-none placeholder:text-white/40 focus:border-[#e4c56e] sm:w-48"
+                className="w-36 rounded-xl border border-[#dce2e5] bg-[#f7f9fa] px-3 py-2 text-base outline-none placeholder:text-[#30383c]/50 focus:border-[#a9cda0] sm:w-48"
               />
               <button
                 onClick={() => void loadOrders()}
                 disabled={loading}
-                className="rounded-xl border border-[#e4c56e]/30 px-4 py-2 text-sm text-[#e4c56e] hover:bg-[#e4c56e]/10 disabled:opacity-50"
+                className="rounded-xl border border-[#a9cda0]/30 px-4 py-2 text-base text-[#426b49] hover:bg-[#e4f0e1] disabled:opacity-50"
               >
                 {loading ? "Loading..." : "Refresh"}
               </button>
@@ -454,7 +454,7 @@ export default function AdminDashboardPage() {
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border border-red-400/30 bg-red-950/70 p-4 text-sm text-red-200"
+                className="rounded-xl border border-red-400/30 bg-red-950/70 p-4 text-base text-red-200"
               >
                 {error}
               </div>
@@ -462,17 +462,17 @@ export default function AdminDashboardPage() {
 
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-sm text-[#e4c56e]">Store performance</p>
-                <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
+                <p className="text-base text-[#426b49]">Store performance</p>
+                <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">
                   Welcome back, Admin
                 </h2>
-                <p className="mt-2 text-sm text-white/55">
+                <p className="mt-2 text-base text-[#30383c]/65">
                   Here is what is happening with your store.
                 </p>
               </div>
               <Link
                 href="/admin/products"
-                className="rounded-xl bg-[#e4c56e] px-5 py-3 text-sm font-semibold text-[#172315] transition hover:bg-[#f0d98c]"
+                className="rounded-xl bg-[#b9dcae] px-5 py-3 text-base font-semibold text-[#20272b] transition hover:bg-[#cce8c2]"
               >
                 + Manage Products
               </Link>
@@ -513,20 +513,20 @@ export default function AdminDashboardPage() {
                   className="rounded-2xl border p-5 sm:p-6"
                   style={{
                     background: CARD,
-                    borderColor: "rgba(228,197,110,0.2)",
+                    borderColor: "rgba(32,39,43,0.12)",
                   }}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-lg font-semibold">Revenue Overview</h3>
-                      <p className="mt-1 text-sm text-white/50">
+                      <h3 className="text-xl font-semibold">Revenue Overview</h3>
+                      <p className="mt-1 text-base text-[#30383c]/60">
                         Order values by creation date
                       </p>
                     </div>
                     <select
                       value={period}
                       onChange={(event) => setPeriod(event.target.value)}
-                      className="rounded-lg border border-white/15 bg-[#061810] px-3 py-2 text-sm outline-none"
+                      className="rounded-lg border border-[#d5dcdf] bg-white px-3 py-2 text-base outline-none"
                     >
                       <option value="7">Last 7 days</option>
                       <option value="14">Last 14 days</option>
@@ -534,12 +534,12 @@ export default function AdminDashboardPage() {
                     </select>
                   </div>
 
-                  <p className="mt-6 text-3xl font-semibold">
+                  <p className="mt-6 text-4xl font-semibold">
                     {money(
                       chart.reduce((sum, point) => sum + point.amount, 0)
                     )}
                   </p>
-                  <p className="mt-1 text-xs text-white/45">
+                  <p className="mt-1 text-sm text-[#30383c]/55">
                     Recorded order value for this period
                   </p>
 
@@ -561,12 +561,12 @@ export default function AdminDashboardPage() {
                         >
                           <stop
                             offset="0%"
-                            stopColor="#e4c56e"
+                            stopColor="#b9dcae"
                             stopOpacity=".28"
                           />
                           <stop
                             offset="100%"
-                            stopColor="#e4c56e"
+                            stopColor="#b9dcae"
                             stopOpacity="0"
                           />
                         </linearGradient>
@@ -578,8 +578,8 @@ export default function AdminDashboardPage() {
                           y1={y}
                           x2="100"
                           y2={y}
-                          stroke="white"
-                          strokeOpacity=".1"
+                          stroke="#111111"
+                          strokeOpacity=".12"
                           strokeDasharray="1 2"
                         />
                       ))}
@@ -590,7 +590,7 @@ export default function AdminDashboardPage() {
                       <polyline
                         points={linePoints}
                         fill="none"
-                        stroke="#e4c56e"
+                        stroke="#b9dcae"
                         strokeWidth=".8"
                         vectorEffect="non-scaling-stroke"
                         strokeLinejoin="round"
@@ -602,7 +602,7 @@ export default function AdminDashboardPage() {
                           cx={point.x}
                           cy={point.y}
                           r="1.2"
-                          fill="#e4c56e"
+                          fill="#b9dcae"
                         />
                       ))}
                     </svg>
@@ -612,7 +612,7 @@ export default function AdminDashboardPage() {
                     {chart.map((point, index) => (
                       <span
                         key={point.date.toISOString()}
-                        className="text-[10px] text-white/45 sm:text-xs"
+                        className="text-xs text-[#30383c]/55 sm:text-sm"
                       >
                         {Number(period) === 7 ||
                         index === 0 ||
@@ -630,27 +630,27 @@ export default function AdminDashboardPage() {
                   className="overflow-hidden rounded-2xl border"
                   style={{
                     background: CARD,
-                    borderColor: "rgba(228,197,110,0.2)",
+                    borderColor: "rgba(32,39,43,0.12)",
                   }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dce2e5] p-5">
                     <div>
-                      <h3 className="text-lg font-semibold">Recent Orders</h3>
-                      <p className="mt-1 text-sm text-white/50">
+                      <h3 className="text-xl font-semibold">Recent Orders</h3>
+                      <p className="mt-1 text-base text-[#30383c]/60">
                         Latest customer orders
                       </p>
                     </div>
                     <Link
                       href="/admin/orders"
-                      className="flex items-center gap-2 text-sm text-[#e4c56e] hover:text-white"
+                      className="flex items-center gap-2 text-base text-[#426b49] hover:text-[#20272b]"
                     >
                       View all orders <Icon name="arrow" />
                     </Link>
                   </div>
 
                   <div className="overflow-x-auto">
-                    <table className="w-full min-w-[520px] text-left text-sm">
-                      <thead className="bg-black/15 text-xs text-white/45">
+                    <table className="w-full min-w-[520px] text-left text-base">
+                      <thead className="bg-[#f7f9fa] text-sm text-[#30383c]/55">
                         <tr>
                           <th className="px-5 py-4 font-medium">Order ID</th>
                           <th className="px-5 py-4 font-medium">Date</th>
@@ -658,12 +658,12 @@ export default function AdminDashboardPage() {
                           <th className="px-5 py-4 font-medium">Status</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-white/5">
+                      <tbody className="divide-y divide-black/10">
                         {loading && orders.length === 0 ? (
                           <tr>
                             <td
                               colSpan={4}
-                              className="px-5 py-10 text-center text-white/50"
+                              className="px-5 py-10 text-center text-[#30383c]/60"
                             >
                               Loading orders...
                             </td>
@@ -672,7 +672,7 @@ export default function AdminDashboardPage() {
                           <tr>
                             <td
                               colSpan={4}
-                              className="px-5 py-10 text-center text-white/50"
+                              className="px-5 py-10 text-center text-[#30383c]/60"
                             >
                               {search
                                 ? "No matching orders found."
@@ -686,12 +686,12 @@ export default function AdminDashboardPage() {
                             return (
                               <tr
                                 key={String(order.id)}
-                                className="transition hover:bg-white/[0.03]"
+                                className="transition hover:bg-[#f7f9fa]"
                               >
                                 <td className="px-5 py-4 font-medium">
                                   #{String(order.id).slice(0, 8)}
                                 </td>
-                                <td className="whitespace-nowrap px-5 py-4 text-white/55">
+                                <td className="whitespace-nowrap px-5 py-4 text-[#30383c]/65">
                                   {order.created_at
                                     ? new Date(
                                         order.created_at
@@ -703,7 +703,7 @@ export default function AdminDashboardPage() {
                                 </td>
                                 <td className="px-5 py-4">
                                   <span
-                                    className={`inline-flex rounded-full border px-3 py-1 text-xs capitalize ${statusClass(status)}`}
+                                    className={`inline-flex rounded-full border px-3 py-1 text-sm capitalize ${statusClass(status)}`}
                                   >
                                     {status.replaceAll("_", " ")}
                                   </span>
@@ -724,17 +724,17 @@ export default function AdminDashboardPage() {
                   className="rounded-2xl border p-5 sm:p-6"
                   style={{
                     background: CARD,
-                    borderColor: "rgba(228,197,110,0.2)",
+                    borderColor: "rgba(32,39,43,0.12)",
                   }}
                 >
-                  <h3 className="text-lg font-semibold">Order Summary</h3>
-                  <p className="mt-1 text-sm text-white/50">
+                  <h3 className="text-xl font-semibold">Order Summary</h3>
+                  <p className="mt-1 text-base text-[#30383c]/60">
                     Current order status
                   </p>
 
                   <div className="mt-6 space-y-5">
                     {[
-                      { label: "Pending", value: stats.pending, color: "#e4c56e" },
+                      { label: "Pending", value: stats.pending, color: "#b9dcae" },
                       { label: "Completed", value: stats.completed, color: "#65c99a" },
                       {
                         label: "Other statuses",
@@ -746,11 +746,11 @@ export default function AdminDashboardPage() {
                       },
                     ].map((item) => (
                       <div key={item.label}>
-                        <div className="mb-2 flex justify-between text-sm">
-                          <span className="text-white/70">{item.label}</span>
+                        <div className="mb-2 flex justify-between text-base">
+                          <span className="text-[#30383c]/70">{item.label}</span>
                           <span>{item.value}</span>
                         </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                        <div className="h-2 overflow-hidden rounded-full bg-[#e9eef0]">
                           <div
                             className="h-full rounded-full"
                             style={{
@@ -769,7 +769,7 @@ export default function AdminDashboardPage() {
 
                   <Link
                     href="/admin/orders"
-                    className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-[#e4c56e]/30 py-3 text-sm text-[#e4c56e] hover:bg-[#e4c56e]/10"
+                    className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-[#a9cda0]/30 py-3 text-base text-[#426b49] hover:bg-[#e4f0e1]"
                   >
                     Open Orders <Icon name="arrow" />
                   </Link>
@@ -779,11 +779,11 @@ export default function AdminDashboardPage() {
                   className="rounded-2xl border p-5 sm:p-6"
                   style={{
                     background: CARD,
-                    borderColor: "rgba(228,197,110,0.2)",
+                    borderColor: "rgba(32,39,43,0.12)",
                   }}
                 >
-                  <h3 className="text-lg font-semibold">Quick Actions</h3>
-                  <p className="mt-1 text-sm text-white/50">
+                  <h3 className="text-xl font-semibold">Quick Actions</h3>
+                  <p className="mt-1 text-base text-[#30383c]/60">
                     Store management shortcuts
                   </p>
 
@@ -805,16 +805,16 @@ export default function AdminDashboardPage() {
                       <Link
                         key={item.title}
                         href={item.href}
-                        className="group flex items-center gap-3 rounded-xl border border-white/10 bg-black/10 p-4 transition hover:border-[#e4c56e]/35 hover:bg-[#e4c56e]/5"
+                        className="group flex items-center gap-3 rounded-xl border border-[#dce2e5] bg-[#f7f9fa] p-4 transition hover:border-[#a9cda0]/35 hover:bg-[#e4f0e1]"
                       >
-                        <span className="rounded-lg bg-[#e4c56e]/10 p-3 text-[#e4c56e]">
+                        <span className="rounded-lg bg-[#e4f0e1] p-3 text-[#426b49]">
                           <Icon name={item.icon} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-medium">
+                          <span className="block text-base font-medium">
                             {item.title}
                           </span>
-                          <span className="mt-1 block text-xs text-white/45">
+                          <span className="mt-1 block text-sm text-[#30383c]/55">
                             {item.description}
                           </span>
                         </span>
@@ -828,21 +828,21 @@ export default function AdminDashboardPage() {
                   className="rounded-2xl border p-5"
                   style={{
                     background: CARD,
-                    borderColor: "rgba(228,197,110,0.2)",
+                    borderColor: "rgba(32,39,43,0.12)",
                   }}
                 >
-                  <p className="text-xs font-semibold tracking-[0.2em] text-[#e4c56e]">
+                  <p className="text-sm font-semibold tracking-[0.2em] text-[#426b49]">
                     GO-GREEN SHOP
                   </p>
-                  <h3 className="mt-3 text-lg font-semibold">
+                  <h3 className="mt-3 text-xl font-semibold">
                     Sustainable living starts here.
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-white/55">
+                  <p className="mt-2 text-base leading-6 text-[#30383c]/65">
                     Keep your products organized and your customer orders up to date.
                   </p>
                   <Link
                     href="/shop"
-                    className="mt-4 inline-flex items-center gap-2 text-sm text-[#e4c56e] hover:text-white"
+                    className="mt-4 inline-flex items-center gap-2 text-base text-[#426b49] hover:text-[#20272b]"
                   >
                     Visit shop <Icon name="arrow" />
                   </Link>
@@ -850,7 +850,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <footer className="border-t border-[#e4c56e]/15 py-5 text-center text-xs text-white/40">
+            <footer className="border-t border-[#a9cda0]/15 py-5 text-center text-sm text-[#30383c]/50">
               Go-Green Shop Admin Dashboard
             </footer>
           </div>
@@ -858,15 +858,15 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Mobile navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[#e4c56e]/20 bg-[#03170f]/95 px-2 py-2 backdrop-blur-xl lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[#d5dcdf] bg-[#ffffff] px-2 py-2 backdrop-blur-xl lg:hidden">
         {navigation.map((item) => (
           <Link
             key={item.label}
             href={item.href}
-            className={`flex flex-col items-center gap-1 rounded-lg py-2 text-[10px] ${
+            className={`flex flex-col items-center gap-1 rounded-lg py-2 text-xs ${
               item.label === "Dashboard"
-                ? "text-[#e4c56e]"
-                : "text-white/55"
+                ? "text-[#426b49]"
+                : "text-[#30383c]/65"
             }`}
           >
             <Icon name={item.icon} />

@@ -517,6 +517,7 @@ export default function AccountPage() {
       localStorage.removeItem("go-green-cart");
       localStorage.removeItem("go-green-wishlist");
       localStorage.removeItem("go-green-pending-cart-product");
+      localStorage.removeItem("go-green-pending-cart-quantity");
 
       const { error: logoutError } = await supabase.auth.signOut();
       if (logoutError) throw logoutError;
